@@ -266,13 +266,18 @@ stories:[{frame:'1',text:'How many steps is your routine?',sticker:'Poll: 3 / 10
 email:{subject:'I threw out 7 products',preview:'And my skin finally calmed down.',body:'Hi friend,\n\nI used to think more steps meant better skin. It didn\'t. It meant red cheeks by noon.\n\nSo I cut to three: cleanse, repair, protect. Two weeks later, the stinging stopped.\n\nThe middle step is our Barrier Repair Serum. Try it for 14 days with code GLOW15.\n\nLess, but better,\nGlow Lab'}}};
 
 let S={current:'glowlab',brands:{glowlab:sample}};
+const CAROLINA='carolina-ugc';
+const mkCarolina=()=>({id:CAROLINA,name:"Carolina's UGC",voice:'',client:'',offer:'',pillars:'',platforms:'TikTok, Instagram',colors:BURG.slice(),canvaKit:'kAHbxphn42I',canvaKitName:'Carolina |UGC',posts:'',hooks:{idea:'',fmt:'Reel',items:[]},week:{start:monday(),posts:[]},rep:null});
+function seed(){if(!Array.isArray(S.seeded))S.seeded=[];if(S.seeded.includes(CAROLINA))return false;S.seeded.push(CAROLINA);
+  if(!S.brands[CAROLINA]){S.brands={[CAROLINA]:mkCarolina(),...S.brands};S.current=CAROLINA}return true}
+seed();
 let photos={};
 const B=()=>S.brands[S.current];
 
 /* ---------- storage ---------- */
 let db=null,base=null;
 const LS='ct-state-v1';
-try{const raw=localStorage.getItem(LS);if(raw){const v=JSON.parse(raw);if(v&&v.brands&&v.brands[v.current])S=v}}catch(e){}
+try{const raw=localStorage.getItem(LS);if(raw){const v=JSON.parse(raw);if(v&&v.brands&&v.brands[v.current]){S=v;seed()}}}catch(e){}
 try{const raw=localStorage.getItem(LS+'-photos');if(raw)photos=JSON.parse(raw)||{}}catch(e){}
 const busy={},again={},timers={};
 async function write(key,data){
@@ -286,7 +291,7 @@ async function write(key,data){
 function save(id=S.current){
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
   clearTimeout(timers[id]);
-  timers[id]=setTimeout(()=>{if(S.brands[id])write('b-'+id,S.brands[id]);write('index',{current:S.current,ids:Object.keys(S.brands)})},700);
+  timers[id]=setTimeout(()=>{if(S.brands[id])write('b-'+id,S.brands[id]);write('index',{current:S.current,ids:Object.keys(S.brands),seeded:S.seeded||[]})},700);
 }
 function savePhotos(id=S.current){
   try{localStorage.setItem(LS+'-photos',JSON.stringify(photos))}catch(e){}
@@ -301,11 +306,11 @@ function savePhotos(id=S.current){
     const t=setTimeout(()=>{$('#saveNote').textContent='Your saved clients can\'t be reached yet. Showing this browser\'s copy.'},10000);
     const idx=await db.collection(base).doc('index').get();
     clearTimeout(t);
-    if(!idx.exists){save();Object.keys(photos).forEach(k=>savePhotos(k));return}
+    if(!idx.exists){Object.keys(S.brands).forEach(id=>save(id));Object.keys(photos).forEach(k=>savePhotos(k));return}
     const v=idx.data();const brands={};
     for(const id of v.ids||[]){const d=await db.collection(base).doc('b-'+id).get();if(d.exists)brands[id]=structuredClone(d.data())
       const p=await db.collection(base).doc('p-'+id).get();if(p.exists)photos[id]=[...(p.data().list||[])]}
-    if(Object.keys(brands).length){S={current:brands[v.current]?v.current:Object.keys(brands)[0],brands};renderAll()}
+    if(Object.keys(brands).length){S={current:brands[v.current]?v.current:Object.keys(brands)[0],brands,seeded:Array.isArray(v.seeded)?[...v.seeded]:[]};if(seed())save(CAROLINA);renderAll()}
   }catch(e){db=null}
 })();
 
