@@ -233,7 +233,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const BURG=['#471016','#6c2126','#a56b67','#d6a39d','#f4ece4'];
+const BURG=['#471016','#6c2126','#3b2615','#d6a39d','#f4ece4'];
 const ARC=['Problem','Cost','Shift','System','Proof','Decision','CTA'];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const monday=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
@@ -554,7 +554,7 @@ $('#brandForm').oninput=e=>{const b=B();const m={bName:'name',bVoice:'voice',bCl
   save();$('#brandStatus').textContent='Saved.'};
 $('#brandForm').onchange=e=>{if(/^c\d$/.test(e.target.id)){renderWeek();renderHooks();renderRep()}};
 $('#brandForm').onsubmit=e=>e.preventDefault();
-$('#burg').onclick=()=>{B().colors=BURG.slice();save();renderAll();$('#brandStatus').textContent='Burgundy palette applied: burgundy, wine, rosewood, blush, ivory.'};
+$('#burg').onclick=()=>{B().colors=BURG.slice();save();renderAll();$('#brandStatus').textContent='Burgundy palette applied: burgundy, wine, espresso, blush, ivory.'};
 $('#bPhotos').onchange=async e=>{const id=S.current;photos[id]=photos[id]||[];
   for(const f of [...e.target.files]){if(photos[id].length>=8)break;
     const img=await createImageBitmap(f).catch(()=>null);if(!img)continue;const s=Math.min(1,320/Math.max(img.width,img.height));
