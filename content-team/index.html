@@ -312,7 +312,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       <div class="box" style="margin-top:28px"><h2>Stories <button class="sm" data-copy="stories">Copy</button></h2><div class="stories" id="stories"></div></div>
     </div>
     <div>
-      <div class="box"><h2>Reel script <button class="sm" data-copy="reel">Copy</button></h2><p class="disp" id="reelHook" style="font-size:20px;margin-bottom:8px"></p><ul class="shots" id="shots"></ul><p class="meta" id="reelCap"></p></div>
+      <div class="box"><h2>Reel script <span class="row"><button class="sm" data-copy="reel">Copy</button><button class="sm go" data-copy="capcut">Copy for CapCut</button></span></h2><p class="disp" id="reelHook" style="font-size:20px;margin-bottom:8px"></p><ul class="shots" id="shots"></ul><p class="meta" id="reelCap"></p></div>
       <div class="box" style="margin-top:28px"><h2>Email <button class="sm" data-copy="email">Copy</button></h2><div class="mail" id="mail"></div></div>
     </div>
   </div>
@@ -618,7 +618,7 @@ function renderWeek(){
     const lbl=`<div class="day"><span>${d}</span><span class="note">${esc(dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></div>`;
     if(!p)return `<div>${lbl}<div class="frame" style="border:1.5px dashed var(--line);justify-content:center;align-items:center"><span class="note">Rest day</span></div></div>`;
     return `<div>${lbl}${frame(b,i,p.platform,p.hook,p.pillar,`<button class="chk ${p.approved?'yes':''}" data-ap="${i}" aria-label="Approve ${d}" aria-pressed="${!!p.approved}">✓</button>`,{pill:p.format,style:HSTYLES[i%HSTYLES.length]})}
-      <div class="cardacts"><button class="sm" data-ed="${i}">Edit</button><button class="sm" data-rp="${i}">Repurpose</button></div></div>`}).join('');
+      <div class="cardacts"><button class="sm" data-ed="${i}">Edit</button><button class="sm" data-rp="${i}">Repurpose</button><button class="sm" data-wk="${i}">For CapCut</button></div></div>`}).join('');
   const n=posts.filter(p=>p.approved).length;
   $('#approvedTxt').textContent=`${n} of ${posts.length} approved`;$('#approvedBar').style.width=(posts.length?n/posts.length*100:0)+'%';
 }
@@ -626,7 +626,7 @@ function renderHooks(){
   const b=B(),h=b.hooks||{items:[]};
   $('#hookIdea').value=h.idea||'';if(h.fmt)$('#hookFmt').value=h.fmt;
   const tp=pool(b,'take');renderTake($('#takeH'),$('#libH'));
-  $("#hookGrid").innerHTML=h.items.length?h.items.map((x,i)=>`<div>${frame(b,i,'',x.hook,'','',{badge:i+1,style:HSTYLES[i%6],pool:tp})}<p class="meta"><b>${esc(HSTYLES[i%6])}</b> · ${esc(x.type)}</p><p class="meta">${esc(x.visual)}</p><div class="cardacts"><button class="sm" data-hc="${i}">Copy</button><button class="sm" data-hw="${i}">Add to week</button><button class="sm" data-hr="${i}">Repurpose</button></div></div>`).join(''):'<p class="note">Type an idea and press Write 6 hooks.</p>';
+  $("#hookGrid").innerHTML=h.items.length?h.items.map((x,i)=>`<div>${frame(b,i,'',x.hook,'','',{badge:i+1,style:HSTYLES[i%6],pool:tp})}<p class="meta"><b>${esc(HSTYLES[i%6])}</b> · ${esc(x.type)}</p><p class="meta">${esc(x.visual)}</p><div class="cardacts"><button class="sm" data-hc="${i}">Copy</button><button class="sm" data-hk="${i}">For CapCut</button><button class="sm" data-hw="${i}">Add to week</button><button class="sm" data-hr="${i}">Repurpose</button></div></div>`).join(''):'<p class="note">Type an idea and press Write 6 hooks.</p>';
 }
 function renderRep(){
   const b=B(),r=b.rep;$('#repIdea').value=r?.idea||'';
@@ -677,30 +677,38 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0);if(location.hash==='#re
 const go=v=>{location.hash=v;route();scrollTo(0,0)};
 
 /* ---------- actions ---------- */
+/* one paste-ready block for CapCut: text layers, what to film, caption, sound */
+function capPack(b,{format,lines,film,caption}){const snd=b.rep&&b.rep.sound;const out=[`CAPCUT · ${b.name}${format?' · '+format:''}`,'','TEXT ON SCREEN',...lines];
+  if(film)out.push('','FILM',film);
+  out.push('','CAPTION',caption||'(No caption yet. Press Repurpose to write one.)');
+  out.push('','SOUND',snd?`${snd.name}${snd.artist?' by '+snd.artist:''}${snd.url?'\n'+snd.url:''}\nIn CapCut: Audio, then search this name. Or add it in TikTok when you post.`:'No sound picked yet. Choose one under Trending sounds in step 2.');
+  return out.join('\n')}
 async function copy(t,btn){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)}catch(e){btn.textContent='Copy blocked'}}
 
 $('#planWeek').onclick=async e=>{
   const b=B();
-  const v=await ask(`${ctx(b)}\n\nTASK: Plan one week of content (Monday to Sunday) for this brand. Spread posts across the content pillars and platforms. Mix formats: Reel, Carousel, Story, UGC talking head, Email. Each hook under 10 words.\nReturn JSON only: {"posts":[{"day":0-6,"format":"","platform":"","pillar":"","hook":""}]} with exactly 7 posts, day 0 = Monday.`,$('#weekStatus'),e.currentTarget);
-  if(v&&Array.isArray(v.posts)){b.week={start:monday(),posts:v.posts.slice(0,7).map((p,i)=>({day:Number.isInteger(p.day)?Math.max(0,Math.min(6,p.day)):i,format:String(p.format||''),platform:String(p.platform||''),pillar:String(p.pillar||''),hook:String(p.hook||''),approved:false}))};save();renderWeek()}
+  const v=await ask(`${ctx(b)}\n\nTASK: Plan one week of content (Monday to Sunday) for this brand. Spread posts across the content pillars and platforms. Mix formats: Reel, Carousel, Story, UGC talking head, Email. Each hook under 10 words. Each caption under 25 words, ending with 3 to 5 hashtags.\nReturn JSON only: {"posts":[{"day":0-6,"format":"","platform":"","pillar":"","hook":"","caption":""}]} with exactly 7 posts, day 0 = Monday.`,$('#weekStatus'),e.currentTarget);
+  if(v&&Array.isArray(v.posts)){b.week={start:monday(),posts:v.posts.slice(0,7).map((p,i)=>({day:Number.isInteger(p.day)?Math.max(0,Math.min(6,p.day)):i,format:String(p.format||''),platform:String(p.platform||''),pillar:String(p.pillar||''),hook:String(p.hook||''),caption:String(p.caption||''),approved:false}))};save();renderWeek()}
 };
 $('#copyWeek').onclick=e=>{const b=B();copy(b.week.posts.map(p=>`${DAYS[p.day]} | ${p.format} on ${p.platform} | ${p.pillar}\n${p.hook}${p.approved?' (approved)':''}`).join('\n\n'),e.currentTarget)};
 $("#weekGrid").onclick=e=>{const t=e.target.closest('button');if(!t)return;const b=B();
   if(t.dataset.ap){const p=b.week.posts.find(x=>x.day===+t.dataset.ap);p.approved=!p.approved;save();renderWeek()}
   if(t.dataset.ed){const p=b.week.posts.find(x=>x.day===+t.dataset.ed);openDlg('Edit '+DAYS[p.day]+' hook','Hook',p.hook,v=>{p.hook=v;p.approved=false;save();renderWeek()})}
+  if(t.dataset.wk){const p=b.week.posts.find(x=>x.day===+t.dataset.wk);copy(capPack(b,{format:[p.format,p.platform,DAYS[p.day]].filter(Boolean).join(' · '),lines:[`0–3s  ${p.hook}`],film:p.visual&&'First 2 seconds: '+p.visual,caption:p.caption}),t)}
   if(t.dataset.rp){const p=b.week.posts.find(x=>x.day===+t.dataset.rp);$('#repIdea').value=p.hook;go('repurpose')}};
 
 async function writeHooks(trend){const b=B(),idea=$('#hookIdea').value.trim(),fmt=$('#hookFmt').value;if(!idea){$('#hookIdea').focus();return}
   const tr=trend?`\n\nTRENDING REFERENCE (${trend.source==='TrendTok'?'trending on TikTok per TrendTok'+(trend.stat?', '+trend.stat:''):'a TikTok that got '+(trend.mult||'many')+'x its creator\'s usual views'}). Borrow its structure and opening move, never its wording or brand:\n`+[['Trend',trend.title],['Hook text',trend.hook],['Hashtag',trend.hashtag],['First 3 seconds',trend.visual],['Concept',trend.concept],['Format',[trend.template,trend.style].filter(Boolean).join(', ')]].filter(r=>r[1]).map(r=>r[0]+': '+r[1]).join('\n')+`\nAdapt this to the brand above. In each visual line, say how it mirrors the trend.`:'';
   if(trend)$('#hookStatus').scrollIntoView({behavior:'smooth',block:'center'});
-  const v=await ask(`${ctx(b)}${tr}\n\nTASK: Write 6 scroll-stopping hooks for a ${fmt} about: "${idea}". One each of these types, in this order: Contrarian, Number, Curiosity, Pain point, POV, Result. Each hook under 10 words. For each, add a one-line visual for the first 2 seconds (what the viewer sees). If reference photos are attached, match the visuals to that person and setting.\nReturn JSON only: {"items":[{"type":"","hook":"","visual":""}]}`,$('#hookStatus'),$('#hookGo'),true);
-  if(v&&Array.isArray(v.items)){b.hooks={idea,fmt,trend:trend?'@'+trend.handle:'',items:v.items.slice(0,6).map(x=>({type:String(x.type||''),hook:String(x.hook||''),visual:String(x.visual||'')}))};save();renderHooks()}}
+  const v=await ask(`${ctx(b)}${tr}\n\nTASK: Write 6 scroll-stopping hooks for a ${fmt} about: "${idea}". One each of these types, in this order: Contrarian, Number, Curiosity, Pain point, POV, Result. Each hook under 10 words. For each, add a one-line visual for the first 2 seconds (what the viewer sees), and a post caption under 25 words that ends with 3 to 5 hashtags. If reference photos are attached, match the visuals to that person and setting.\nReturn JSON only: {"items":[{"type":"","hook":"","visual":"","caption":""}]}`,$('#hookStatus'),$('#hookGo'),true);
+  if(v&&Array.isArray(v.items)){b.hooks={idea,fmt,trend:trend?'@'+trend.handle:'',items:v.items.slice(0,6).map(x=>({type:String(x.type||''),hook:String(x.hook||''),visual:String(x.visual||''),caption:String(x.caption||'')}))};save();renderHooks()}}
 $('#hookForm').onsubmit=e=>{e.preventDefault();writeHooks(null)};
 $("#hookGrid").onclick=e=>{const t=e.target.closest('button');if(!t)return;const b=B(),h=b.hooks.items;
   if(t.dataset.hc)copy(h[+t.dataset.hc].hook,t);
+  if(t.dataset.hk){const x=h[+t.dataset.hk];copy(capPack(b,{format:b.hooks.fmt,lines:[`0–3s  ${x.hook}`],film:x.visual&&'First 2 seconds: '+x.visual,caption:x.caption}),t)}
   if(t.dataset.hw){const x=h[+t.dataset.hw];const used=new Set(b.week.posts.map(p=>p.day));let d=[0,1,2,3,4,5,6].find(i=>!used.has(i));
     if(d===undefined){d=b.week.posts.find(p=>!p.approved)?.day;if(d===undefined){$('#hookStatus').textContent='Every day is approved. Unapprove one first.';return}b.week.posts=b.week.posts.filter(p=>p.day!==d)}
-    b.week.posts.push({day:d,format:b.hooks.fmt||'Reel',platform:(b.platforms||'').split(',')[0].trim()||'TikTok',pillar:x.type,hook:x.hook,approved:false});save();renderWeek();$('#hookStatus').textContent=`Added to ${DAYS[d]}.`}
+    b.week.posts.push({day:d,format:b.hooks.fmt||'Reel',platform:(b.platforms||'').split(',')[0].trim()||'TikTok',pillar:x.type,hook:x.hook,caption:x.caption||'',visual:x.visual||'',approved:false});save();renderWeek();$('#hookStatus').textContent=`Added to ${DAYS[d]}.`}
   if(t.dataset.hr){$('#repIdea').value=h[+t.dataset.hr].hook;go('repurpose')}};
 
 $('#repForm').onsubmit=async e=>{e.preventDefault();const b=B(),idea=$('#repIdea').value.trim();if(!idea){$('#repIdea').focus();return}
@@ -708,7 +716,7 @@ $('#repForm').onsubmit=async e=>{e.preventDefault();const b=B(),idea=$('#repIdea
   if(v&&Array.isArray(v.carousel)&&v.reel&&v.email){const S2=x=>String(x??'');
     b.rep={idea,sound:b.rep&&b.rep.sound,carousel:v.carousel.map(s=>({stage:S2(s.stage),head:S2(s.head),body:S2(s.body)})),reel:{hook:S2(v.reel.hook),shots:(v.reel.shots||[]).map(s=>({t:S2(s.t),shot:S2(s.shot),onscreen:S2(s.onscreen)})),caption:S2(v.reel.caption)},stories:(v.stories||[]).map(s=>({text:S2(s.text),sticker:S2(s.sticker)})),email:{subject:S2(v.email.subject),preview:S2(v.email.preview),body:S2(v.email.body)}};save();renderRep()}};
 document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=()=>{const r=B().rep;if(!r||!r.carousel)return;const k=btn.dataset.copy;
-  const t=k==='carousel'?r.carousel.map((s,i)=>`Slide ${i+1} (${s.stage})\n${s.head}\n${s.body}`).join('\n\n'):k==='reel'?`HOOK: ${r.reel.hook}\n\n`+r.reel.shots.map(s=>`${s.t}  ${s.onscreen}\n   Film: ${s.shot}`).join('\n')+`\n\nCaption: ${r.reel.caption}`+(r.sound?`\nSound: ${r.sound.name}${r.sound.artist?' by '+r.sound.artist:''}${r.sound.url?' ('+r.sound.url+')':''}`:''):k==='stories'?r.stories.map((s,i)=>`Frame ${i+1}: ${s.text}${s.sticker?' ['+s.sticker+']':''}`).join('\n'):`Subject: ${r.email.subject}\nPreview: ${r.email.preview}\n\n${r.email.body}`;copy(t,btn)});
+  const t=k==='carousel'?r.carousel.map((s,i)=>`Slide ${i+1} (${s.stage})\n${s.head}\n${s.body}`).join('\n\n'):k==='reel'?`HOOK: ${r.reel.hook}\n\n`+r.reel.shots.map(s=>`${s.t}  ${s.onscreen}\n   Film: ${s.shot}`).join('\n')+`\n\nCaption: ${r.reel.caption}`+(r.sound?`\nSound: ${r.sound.name}${r.sound.artist?' by '+r.sound.artist:''}${r.sound.url?' ('+r.sound.url+')':''}`:''):k==='capcut'?capPack(B(),{format:'Reel',lines:r.reel.shots.length?r.reel.shots.map((s,i)=>`${s.t||'shot '+(i+1)}  ${i===0&&!s.onscreen?r.reel.hook:s.onscreen}`):[r.reel.hook],film:r.reel.shots.map(s=>`${s.t}  ${s.shot}`).join('\n'),caption:r.reel.caption}):k==='stories'?r.stories.map((s,i)=>`Frame ${i+1}: ${s.text}${s.sticker?' ['+s.sticker+']':''}`).join('\n'):`Subject: ${r.email.subject}\nPreview: ${r.email.preview}\n\n${r.email.body}`;copy(t,btn)});
 const car=$('#car');const step=d=>car.scrollBy({left:d*(car.firstElementChild?.offsetWidth+12||300),behavior:'smooth'});
 $('#carPrev').onclick=()=>step(-1);$('#carNext').onclick=()=>step(1);car.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
 
