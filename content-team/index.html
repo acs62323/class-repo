@@ -143,7 +143,8 @@ dialog::backdrop{background:#0008}
   <p class="status" id="repStatus"></p>
   <div class="rep">
     <div>
-      <div class="box"><h2>Carousel <button class="sm" data-copy="carousel">Copy</button></h2><div class="car" id="car" tabindex="0" aria-label="Carousel slides"></div>
+      <div class="box"><h2>Carousel <span class="row"><button class="sm" data-copy="carousel">Copy</button><button class="sm go" id="toCanva">Send to Canva</button></span></h2>
+        <p class="status" id="canvaStatus" style="margin:-4px 0 10px"></p><div class="car" id="car" tabindex="0" aria-label="Carousel slides"></div>
         <div class="row" style="margin-top:6px"><button class="sm" id="carPrev">Previous</button><button class="sm" id="carNext">Next</button><span class="note" id="carCount"></span></div></div>
       <div class="box" style="margin-top:28px"><h2>Stories <button class="sm" data-copy="stories">Copy</button></h2><div class="stories" id="stories"></div></div>
     </div>
@@ -167,6 +168,7 @@ dialog::backdrop{background:#0008}
     <div><label for="bPillars">Content pillars (comma separated)</label><textarea id="bPillars"></textarea></div>
     <div><label>Colours</label><div class="sw" id="sw"></div></div>
     <div><label for="bPlat">Platforms (comma separated)</label><input id="bPlat"></div>
+    <div class="full"><label for="bKit">Canva brand kit for this client</label><div class="row"><select id="bKit" style="flex:1 1 240px"><option value="">None: use the colours above</option></select><button type="button" class="sm" id="loadKits">Load my Canva kits</button></div><p class="note" id="kitNote" style="margin-top:6px">Carousels sent to Canva use this kit's fonts, colours and logo.</p></div>
     <div class="full"><label for="bPosts">Best past posts or words they always use</label><textarea id="bPosts" style="min-height:120px"></textarea></div>
     <div class="full"><label for="bPhotos">Reference photos (creator, product, vibe)</label><input type="file" id="bPhotos" accept="image/*" multiple><p class="note" style="margin-top:6px">Kept small, up to 8. Claude sees them when it writes hooks if this view allows images.</p><div class="photos" id="photos" style="margin-top:10px"></div></div>
     <div class="full"><label>Preview</label><div class="preview" id="preview"></div></div>
@@ -277,6 +279,50 @@ async function ask(prompt,statusEl,btn,useImages){
   }finally{btn.disabled=false}
 }
 
+/* ---------- Canva ---------- */
+let mcp=null;
+(async()=>{try{mcp=await claude.use('mcp')}catch(e){}
+  if(!mcp){$('#toCanva').title='Canva is not available in this view';$('#loadKits').disabled=true;$('#kitNote').textContent='Open this page on claude.ai with your Canva connector to pick a kit.'}})();
+const intent='Turn a carousel from my content dashboard into an editable Canva design';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function findUrl(p){const d=p&&p.design;const u=d&&(d.edit_url||d.url);return typeof u==='string'&&u.startsWith('https://')?u:null}
+function canvaMsg(e,el){el.className='status err';const c=e&&e.code;
+  el.textContent=c==='server_not_connected'?'Add Canva in claude.ai Settings, Connectors, then try again.':
+    c==='needs_reauth'?'Reconnect Canva in claude.ai Settings, Connectors.':
+    c==='approval_required'||c==='not_in_manifest'?'Canva needs your OK for this page. Press the button again and choose Allow.':
+    c==='selection_required'?'You have more than one Canva connector. Pick one when claude.ai asks.':
+    c==='blocked_by_policy'?'Your organization blocks this Canva action.':
+    c==='tool_error'?'Canva could not make the design: '+String(e.message||'').slice(0,160):
+    c==='server_unavailable'||c==='upstream_error'?'Canva did not answer. Check Canva before trying again, the design may already be there.':
+    'Canva is not available in this view.'}
+function renderCanva(){const r=B().rep,el=$('#canvaStatus');el.className='status';el.textContent='';
+  if(r&&r.canva&&r.canva.url){el.innerHTML='';el.append('Last sent to Canva. ');const a=document.createElement('a');a.href=r.canva.url;a.textContent='Open the design';a.target='_blank';a.rel='noopener';el.append(a)}}
+$('#toCanva').onclick=async e=>{const b=B(),r=b.rep,el=$('#canvaStatus'),btn=e.currentTarget;
+  if(!r||!r.carousel){el.textContent='Make a carousel first.';return}
+  if(!mcp){el.className='status err';el.textContent='Canva is not available in this view. Open this page on claude.ai.';return}
+  btn.disabled=true;el.className='status';el.textContent='Sending to Canva…';
+  const brief=`A ${r.carousel.length}-slide Instagram carousel for ${b.name}. Voice: ${b.voice}. ${b.canvaKit?'Use the brand kit.':'Brand colours: '+b.colors.join(', ')+'.'} One idea per slide, big bold headline, one short body line, lots of white space, screenshot-worthy. Use this exact wording, one slide each:\n`+r.carousel.map((s,i)=>`Slide ${i+1} (${s.stage}): "${s.head}" / "${s.body}"`).join('\n');
+  const input={brief,format:'Instagram Post (Portrait)',user_intent:intent};if(b.canvaKit)input.brand_kit_id=b.canvaKit;
+  try{
+    let p=(await mcp.callTool('Canva','create-design',input)).payload||{};
+    const job=p.job_id;let tok=p.continuation_token,url=findUrl(p);
+    for(let i=0;!url&&job&&i<30;i++){
+      if(p.status==='failed'||p.status==='error'){el.className='status err';el.textContent='Canva could not make this design. Try again.';return}
+      el.textContent='Canva is designing your slides… this takes about a minute.';
+      await wait(Math.max(5,Math.min(30,+(p.polling_policy&&p.polling_policy.wait_seconds)||10))*1000);
+      p=(await mcp.callTool('Canva','get-create-design-async-job',{job_id:job,continuation_token:tok,user_intent:intent},{cache:false})).payload||{};
+      tok=p.continuation_token||tok;url=findUrl(p)}
+    if(!url){el.className='status err';el.textContent='Canva is still working. Check your Canva home for the new design in a few minutes.';return}
+    r.canva={url,at:Date.now()};save();renderCanva();
+  }catch(err){canvaMsg(err,el)}finally{btn.disabled=false}};
+$('#loadKits').onclick=async()=>{const note=$('#kitNote');if(!mcp)return;note.className='note';note.textContent='Loading your Canva brand kits…';
+  try{const p=(await mcp.callTool('Canva','list-brand-kits',{user_intent:'Pick a Canva brand kit for a client in my content dashboard'})).payload||{};
+    const items=Array.isArray(p.items)?p.items:[];const b=B();
+    $('#bKit').innerHTML='<option value="">None: use the colours above</option>'+items.map((k,i)=>`<option value="${esc(k.id)}"${k.id===b.canvaKit?' selected':''}>${esc(k.name||'Untitled kit '+(i+1))}</option>`).join('');
+    note.textContent=items.length?`Found ${items.length} kit${items.length>1?'s':''}. Pick one for ${b.name}.`:'No brand kits in your Canva account yet.'}
+  catch(err){canvaMsg(err,note)}};
+$('#bKit').onchange=e=>{const b=B();b.canvaKit=e.target.value;b.canvaKitName=e.target.selectedOptions[0].textContent;save();$('#kitNote').textContent=b.canvaKit?'Saved. Carousels for this client use this kit.':'Saved. Carousels use the colours above.'};
+
 /* ---------- render ---------- */
 const col=(b,i)=>b.colors[i%b.colors.length]||'#111';
 function frame(b,i,top,text,tag,extra=''){const c=col(b,i);return `<div class="frame" style="background:${esc(c)};color:${fg(c)}"><span class="tag">${esc(top)}</span><p class="disp ft">${esc(text)}</p><div class="bot"><span class="tag">${esc(tag)}</span>${extra}</div></div>`}
@@ -301,18 +347,20 @@ function renderHooks(){
 }
 function renderRep(){
   const b=B(),r=b.rep;$('#repIdea').value=r?.idea||'';
-  if(!r||!r.carousel){$('#car').innerHTML='<p class="note">Type an idea and press Make every format.</p>';$('#shots').innerHTML='';$('#stories').innerHTML='';$('#mail').textContent='';$('#reelHook').textContent='';$('#reelCap').textContent='';$('#carCount').textContent='';return}
+  if(!r||!r.carousel){$('#car').innerHTML='<p class="note">Type an idea and press Make every format.</p>';$('#canvaStatus').textContent='';$('#shots').innerHTML='';$('#stories').innerHTML='';$('#mail').textContent='';$('#reelHook').textContent='';$('#reelCap').textContent='';$('#carCount').textContent='';return}
   $('#car').innerHTML=r.carousel.map((s,i)=>{const c=col(b,i);return `<div class="slide" style="background:${esc(c)};color:${fg(c)}"><span class="stg">${i+1}/${r.carousel.length} · ${esc(s.stage)}</span><div><p class="disp">${esc(s.head)}</p><p class="bd" style="margin-top:10px">${esc(s.body)}</p></div><span class="stg">${esc(b.name)}</span></div>`}).join('');
   $('#carCount').textContent=r.carousel.length+' slides';
   $('#reelHook').textContent=r.reel.hook;
   $('#shots').innerHTML=r.reel.shots.map(s=>`<li><span class="t">${esc(s.t)}</span><div><b>${esc(s.onscreen)}</b><div class="meta">${esc(s.shot)}</div></div></li>`).join('');
   $('#reelCap').textContent='Caption: '+r.reel.caption;
   $('#stories').innerHTML=r.stories.map((s,i)=>frame(b,i+2,'Frame '+(i+1),s.text,s.sticker)).join('');
+  renderCanva();
   $('#mail').innerHTML=`<b>Subject: ${esc(r.email.subject)}</b><span class="note">${esc(r.email.preview)}</span>\n\n${esc(r.email.body)}`;
 }
 function renderBrand(){
   const b=B();
   [['bName','name'],['bVoice','voice'],['bClient','client'],['bOffer','offer'],['bPillars','pillars'],['bPlat','platforms'],['bPosts','posts']].forEach(([id,k])=>$('#'+id).value=b[k]||'');
+  $('#bKit').innerHTML='<option value="">None: use the colours above</option>'+(b.canvaKit?`<option value="${esc(b.canvaKit)}" selected>${esc(b.canvaKitName||'Saved kit')}</option>`:'');
   $('#sw').innerHTML=b.colors.map((c,i)=>`<input type="color" id="c${i}" value="${esc(c)}" aria-label="Colour ${i+1}">`).join('');
   $('#photos').innerHTML=(photos[b.id]||[]).map((u,i)=>`<figure><img alt="Reference ${i+1}" src="${u.startsWith('data:image/')?esc(u):''}"><button type="button" data-dp="${i}" aria-label="Remove photo">×</button></figure>`).join('')||'<p class="note">No photos yet.</p>';
   $('#preview').innerHTML=b.colors.slice(0,3).map((c,i)=>frame(b,i,'Preview',(b.hooks?.items[i]?.hook)||b.name,b.voice)).join('');
