@@ -82,9 +82,14 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .tlist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px}
 .tlist li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .tlist .x{font:800 22px/1 Archivo,sans-serif;font-stretch:112%;color:var(--red);white-space:nowrap}
-.tlist .x small{display:block;font:500 12px/1.3 Archivo,sans-serif;color:var(--mut);margin-top:4px}
+.tlist .x.w{font-size:18px}
+.tlist .x small{overflow-wrap:anywhere;display:block;font:500 12px/1.3 Archivo,sans-serif;color:var(--mut);margin-top:4px}
 .tlist .h{font-weight:700;font-size:17px;line-height:1.3}
 .tlist a{color:var(--ink)}
+.ttbox{background:var(--panel);border-radius:14px;padding:16px;margin-top:12px}
+.vq{margin-top:8px}
+.vq summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+.src{font:600 12px/1 Archivo,sans-serif;padding:3px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 /* brand */
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px}
 .full{grid-column:1/-1}
@@ -133,20 +138,34 @@ dialog::backdrop{background:#0008}
   </div>
   <div class="trend">
     <h2>Trending on TikTok</h2>
-    <p class="note" style="margin-top:6px">Posts in this niche from the last 30 days that got far more views than the creator usually gets, from vidIQ. Each search uses 5 vidIQ credits.</p>
-    <form id="trendForm" class="row" style="margin-top:12px">
-      <div class="grow"><label for="trendQ">Niche or topic</label><input id="trendQ"></div>
-      <div style="align-self:end"><button class="go" id="trendGo">Find trending TikToks</button></div>
-    </form>
+    <div class="ttbox">
+      <label for="ttText">From TrendTok</label>
+      <textarea id="ttText" placeholder="Paste trending sounds, hashtags or videos you copied from the TrendTok app. Messy is fine."></textarea>
+      <div class="row" style="margin-top:10px">
+        <div class="grow"><label for="ttShots" class="note" style="font-weight:500">Or add TrendTok screenshots</label><input type="file" id="ttShots" accept="image/*" multiple></div>
+        <div style="align-self:end"><button class="go" id="ttGo">Turn into trend cards</button></div>
+      </div>
+      <p class="note" style="margin-top:8px">Claude sorts what you paste into ideas and sounds below and says how well each fits this client. No vidIQ credits used.</p>
+      <p class="status" id="ttStatus"></p>
+    </div>
+    <h2 style="margin-top:24px">Trending ideas</h2>
+    <details class="vq"><summary>Also search with vidIQ (5 credits a search)</summary>
+      <p class="note" style="margin-top:6px">Posts from the last 30 days that got far more views than the creator usually gets.</p>
+      <form id="trendForm" class="row" style="margin-top:10px">
+        <div class="grow"><label for="trendQ">Niche or topic</label><input id="trendQ"></div>
+        <div style="align-self:end"><button class="go" id="trendGo">Find trending TikToks</button></div>
+      </form>
+    </details>
     <p class="status" id="trendStatus"></p>
     <ul class="tlist" id="trends"></ul>
     <h2 style="margin-top:28px">Trending sounds</h2>
-    <p class="note" style="margin-top:6px">TikTok sounds and songs on the rise over the last 14 days, from vidIQ. Each search uses 5 vidIQ credits.</p>
-    <form id="soundForm" class="row" style="margin-top:12px">
-      <div class="grow"><label for="soundQ">Niche</label><input id="soundQ"></div>
-      <div><label for="soundSort">Show</label><select id="soundSort"><option value="relevance">Best fit for this niche</option><option value="rising">Rising fastest (any niche)</option><option value="popular">Most played today (any niche)</option></select></div>
-      <div style="align-self:end"><button class="go" id="soundGo">Find trending sounds</button></div>
-    </form>
+    <details class="vq"><summary>Also search with vidIQ (5 credits a search)</summary>
+      <form id="soundForm" class="row" style="margin-top:10px">
+        <div class="grow"><label for="soundQ">Niche</label><input id="soundQ"></div>
+        <div><label for="soundSort">Show</label><select id="soundSort"><option value="relevance">Best fit for this niche</option><option value="rising">Rising fastest (any niche)</option><option value="popular">Most played today (any niche)</option></select></div>
+        <div style="align-self:end"><button class="go" id="soundGo">Find trending sounds</button></div>
+      </form>
+    </details>
     <p class="status" id="soundStatus"></p>
     <ul class="tlist" id="sounds"></ul>
   </div>
@@ -353,6 +372,8 @@ $('#loadKits').onclick=async()=>{const note=$('#kitNote');if(!mcp)return;note.cl
 $('#bKit').onchange=e=>{const b=B();b.canvaKit=e.target.value;b.canvaKitName=e.target.selectedOptions[0].textContent;save();$('#kitNote').textContent=b.canvaKit?'Saved. Carousels for this client use this kit.':'Saved. Carousels use the colours above.'};
 
 /* ---------- vidIQ trends ---------- */
+const fitWord=x=>((x.fit||'').match(/^(great|okay|weak)/i)||[])[1];
+const ttBig=x=>{const w=fitWord(x);return `<span class="x w">${esc(w?w[0].toUpperCase()+w.slice(1).toLowerCase():'Hot')}<small>${esc([w&&'fit',x.stat].filter(Boolean).join(' · '))}</small></span>`};
 function parseTrends(t){const out=[];const parts=String(t).split(/\n(?=\*\*@)/);
   for(const b of parts){const m=b.match(/^\s*\*\*@([^*\n]+)\*\*\s*[—-]\s*"([\s\S]*?)"\s*\n/);if(!m)continue;
     const g=re=>{const x=b.match(re);return x?x[1].trim():''};
@@ -364,11 +385,11 @@ function parseTrends(t){const out=[];const parts=String(t).split(/\n(?=\*\*@)/);
   return out}
 function renderTrends(){const b=B(),tr=b.trends;$('#trendQ').value=tr?.q||(b.pillars||'').split(',')[0].trim()||b.name;
   const el=$('#trends');if(!tr||!tr.items.length){el.innerHTML='';return}
-  el.innerHTML=tr.items.map((x,i)=>`<li><span class="x">${esc(x.mult?Math.round(parseFloat(String(x.mult).replace(/,/g,'')))+'x':'')}<small>${esc(x.views)} views</small></span><div>
-    <p class="h">${esc(x.hook||x.caption||x.concept)}</p><p class="meta">${esc(x.concept)}</p>
-    <p class="meta">${esc([x.template,'@'+x.handle,x.posted].filter(Boolean).join(' · '))}${x.url?` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Watch</a>`:''}</p>
-    <div class="cardacts"><button class="sm go" data-tm="${i}">Make it ours</button><button class="sm" data-ti="${i}">Use as idea</button></div></div></li>`).join('');
-  $('#trendStatus').className='status';$('#trendStatus').textContent=tr.at?'Found '+new Date(tr.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'. Search again for fresh trends.':''}
+  el.innerHTML=tr.items.map((x,i)=>{const tt=x.source==='TrendTok';return `<li>${tt?ttBig(x):`<span class="x">${esc(x.mult?Math.round(parseFloat(String(x.mult).replace(/,/g,'')))+'x':'')}<small>${esc(x.views)} views</small></span>`}<div>
+    <p class="h">${esc(x.hook||x.title||x.caption||x.concept)}</p><p class="meta">${esc(x.concept)}</p>${x.fit?`<p class="meta"><b>Fit:</b> ${esc(x.fit)}</p>`:''}
+    <p class="meta"><span class="src">${tt?'TrendTok':'vidIQ'}</span> ${esc([x.hashtag,x.template,x.handle&&'@'+x.handle,x.posted].filter(Boolean).join(' · '))}${x.url?` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Watch</a>`:''}</p>
+    <div class="cardacts"><button class="sm go" data-tm="${i}">Make it ours</button><button class="sm" data-ti="${i}">Use as idea</button></div></div></li>`}).join('');
+  $('#trendStatus').className='status';$('#trendStatus').textContent=tr.at?'Updated '+new Date(tr.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'.':''}
 $('#trendForm').onsubmit=async e=>{e.preventDefault();const b=B(),q=$('#trendQ').value.trim(),el=$('#trendStatus'),btn=$('#trendGo');if(!q){$('#trendQ').focus();return}
   if(!mcp){el.className='status err';el.textContent='vidIQ is not available in this view. Open this page on claude.ai.';return}
   btn.disabled=true;el.className='status';el.textContent='Searching TikTok with vidIQ…';
@@ -377,7 +398,7 @@ $('#trendForm').onsubmit=async e=>{e.preventDefault();const b=B(),q=$('#trendQ')
     const text=(res.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n')||(typeof res.payload==='string'?res.payload:JSON.stringify(res.payload||''));
     const items=parseTrends(text);
     if(!items.length){el.textContent='No standout TikToks for that topic in the last 30 days. Try a broader topic.';return}
-    b.trends={q,at:Date.now(),items};save();renderTrends();
+    b.trends={q,at:Date.now(),items:items.map(x=>({...x,source:'vidIQ'})).concat((b.trends?.items||[]).filter(x=>x.source==='TrendTok'))};save();renderTrends();
   }catch(err){canvaMsg(err,el,'vidIQ')}finally{btn.disabled=false}};
 $('#trends').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=B().trends.items[+(t.dataset.tm??t.dataset.ti)];
   if(t.dataset.ti){$('#hookIdea').value=x.concept||x.hook;$('#hookIdea').focus();return}
@@ -393,13 +414,13 @@ function parseSounds(t){const out=[];const parts=String(t).split(/\n(?=\d+\.\s+\
   return out}
 function renderSounds(){const b=B(),sd=b.sounds;$('#soundQ').value=sd?.q||$('#trendQ').value;if(sd?.sort)$('#soundSort').value=sd.sort;
   const el=$('#sounds');if(!sd||!sd.items.length){el.innerHTML='';return}
-  const cur=b.rep&&b.rep.sound&&b.rep.sound.url;
-  el.innerHTML=sd.items.map((x,i)=>`<li><span class="x">${esc(x.perHour)}<small>views an hour</small></span><div>
+  const key=x=>x.url||x.name+'|'+x.artist;const cur=b.rep&&b.rep.sound&&key(b.rep.sound);
+  el.innerHTML=sd.items.map((x,i)=>{const tt=x.source==='TrendTok';const link=x.url||'https://www.tiktok.com/search?q='+encodeURIComponent(x.name+' '+(x.artist||''));return `<li>${tt?ttBig(x):`<span class="x">${esc(x.perHour)}<small>views an hour</small></span>`}<div>
     <p class="h">${esc(x.name)} <span class="note">by ${esc(x.artist)} · ${x.kind==='song'?'song':'original sound'}</span></p>
-    <p class="meta">${esc([x.perDay&&x.perDay+' new videos a day',x.growth&&x.growth+'x growth',x.fit].filter(Boolean).join(' · '))}</p>
+    <p class="meta"><span class="src">${tt?'TrendTok':'vidIQ'}</span> ${esc([x.perDay&&x.perDay+' new videos a day',x.growth&&x.growth+'x growth',tt?'':x.fit].filter(Boolean).join(' · '))}</p>${tt&&x.fit?`<p class="meta"><b>Fit:</b> ${esc(x.fit)}</p>`:''}
     ${x.ex?`<p class="meta">Top use: ${esc(x.ex.desc)} (${esc(x.ex.views)} views) · <a href="${esc(x.ex.url)}" target="_blank" rel="noopener">Watch</a></p>`:''}
-    <div class="cardacts"><button class="sm ${cur===x.url?'':'go'}" data-su="${i}">${cur===x.url?'In your reel':'Use in reel'}</button><a class="btn sm" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;font-size:13px;text-decoration:none" href="${esc(x.url)}" target="_blank" rel="noopener">Listen on TikTok</a></div></div></li>`).join('');
-  $('#soundStatus').className='status';$('#soundStatus').textContent=sd.at?'Found '+new Date(sd.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'. Sounds change fast, so search again before you film.':''}
+    <div class="cardacts"><button class="sm ${cur===key(x)?'':'go'}" data-su="${i}">${cur===key(x)?'In your reel':'Use in reel'}</button><a class="btn sm" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;font-size:13px;text-decoration:none" href="${esc(link)}" target="_blank" rel="noopener">${x.url?'Listen on TikTok':'Find on TikTok'}</a></div></div></li>`}).join('');
+  $('#soundStatus').className='status';$('#soundStatus').textContent=sd.at?'Updated '+new Date(sd.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'. Sounds change fast, so refresh before you film.':''}
 $('#soundForm').onsubmit=async e=>{e.preventDefault();const b=B(),q=$('#soundQ').value.trim(),sort=$('#soundSort').value,el=$('#soundStatus'),btn=$('#soundGo');
   if(sort==='relevance'&&!q){$('#soundQ').focus();return}
   if(!mcp){el.className='status err';el.textContent='vidIQ is not available in this view. Open this page on claude.ai.';return}
@@ -409,11 +430,33 @@ $('#soundForm').onsubmit=async e=>{e.preventDefault();const b=B(),q=$('#soundQ')
     const text=(res.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n')||(typeof res.payload==='string'?res.payload:'');
     const items=parseSounds(text);
     if(!items.length){el.textContent=sort==='relevance'?'No sounds clearly fit that niche right now. Try Rising fastest.':'No sounds came back. Try again later.';return}
-    b.sounds={q,sort,at:Date.now(),items};save();renderSounds();
+    b.sounds={q,sort,at:Date.now(),items:items.map(x=>({...x,source:'vidIQ'})).concat((b.sounds?.items||[]).filter(x=>x.source==='TrendTok'))};save();renderSounds();
   }catch(err){canvaMsg(err,el,'vidIQ')}finally{btn.disabled=false}};
 $('#sounds').onclick=e=>{const t=e.target.closest('[data-su]');if(!t)return;const b=B(),x=b.sounds.items[+t.dataset.su];
-  if(!b.rep)b.rep={idea:''};b.rep.sound={name:x.name,artist:x.artist,url:x.url};save();renderSounds();renderRep();
+  if(!b.rep)b.rep={idea:''};b.rep.sound={name:x.name,artist:x.artist||'',url:x.url||''};save();renderSounds();renderRep();
   $('#soundStatus').textContent=`"${x.name}" is now the sound for this client's reel script.`};
+
+/* ---------- TrendTok paste ---------- */
+$('#ttGo').onclick=async e=>{const b=B(),text=$('#ttText').value.trim(),files=[...$('#ttShots').files].slice(0,6),el=$('#ttStatus'),btn=e.currentTarget;
+  if(!text&&!files.length){$('#ttText').focus();el.className='status';el.textContent='Paste some TrendTok trends or add a screenshot first.';return}
+  let imgs=[];
+  if(files.length){let ok=false;try{ok=!!(sample$&&(await sample$.limits()).images)}catch(_){}
+    if(!ok&&!text){el.className='status err';el.textContent='Screenshots can\'t be read in this view. Paste the text instead.';return}
+    if(ok)imgs=files}
+  const prompt=`${ctx(b)}\n\nTASK: The user copied trending TikTok data from the TrendTok app${imgs.length?' (text and/or the attached screenshots)':''}. Extract every trend into two lists. Keep names, numbers and hashtags exactly as shown; never invent numbers. If a field isn't shown, use "".\n- ideas: trending videos, formats, hashtags or topics.\n- sounds: trending songs or sounds.\nFor each, add "fit": one short line on how well it fits THIS brand and its ideal client (start with Great fit, Okay fit or Weak fit). For ideas, also add "hook": a hook under 10 words this brand could use with the trend.\nORDER each list best fit first.\nReturn JSON only: {"ideas":[{"title":"","hashtag":"","stat":"","concept":"","hook":"","fit":""}],"sounds":[{"name":"","artist":"","stat":"","fit":""}]}\n\nPASTED TEXT:\n${text.slice(0,12000)||'(see screenshots)'}`;
+  if(!sample$){el.className='status err';el.textContent='Claude is not available in this view. Open the page on claude.ai.';return}
+  btn.disabled=true;el.className='status';el.textContent='Claude is reading your TrendTok trends…';
+  try{const opts={modelTier:'default'};if(imgs.length)opts.images=imgs;
+    const v=await sample$.json(prompt,opts);const S2=x=>String(x??'').slice(0,300);
+    const ideas=(Array.isArray(v?.ideas)?v.ideas:[]).slice(0,20).map(x=>({source:'TrendTok',title:S2(x.title),hashtag:S2(x.hashtag),stat:S2(x.stat).slice(0,14),concept:S2(x.concept),hook:S2(x.hook),fit:S2(x.fit)}));
+    const sounds=(Array.isArray(v?.sounds)?v.sounds:[]).slice(0,20).map(x=>({source:'TrendTok',name:S2(x.name),artist:S2(x.artist),stat:S2(x.stat).slice(0,14),fit:S2(x.fit)}));
+    if(!ideas.length&&!sounds.length){el.textContent='Claude found no trends in that. Try copying more of the TrendTok screen.';return}
+    b.trends={q:b.trends?.q||'',at:Date.now(),items:ideas.concat((b.trends?.items||[]).filter(x=>x.source!=='TrendTok'))};
+    b.sounds={q:b.sounds?.q||'',sort:b.sounds?.sort||'relevance',at:Date.now(),items:sounds.concat((b.sounds?.items||[]).filter(x=>x.source!=='TrendTok'))};
+    save();renderTrends();renderSounds();$('#ttText').value='';$('#ttShots').value='';
+    el.textContent=`Added ${ideas.length} idea${ideas.length===1?'':'s'} and ${sounds.length} sound${sounds.length===1?'':'s'} from TrendTok. They replace your last TrendTok batch.`;
+  }catch(err){el.className='status err';el.textContent=err&&err.code==='rate_limited'?'Too many requests. Wait a minute and try again.':err&&err.code==='not_granted'?'Claude access was not allowed for this page.':'Claude could not read that. Try again.'}
+  finally{btn.disabled=false}};
 
 /* ---------- render ---------- */
 const col=(b,i)=>b.colors[i%b.colors.length]||'#111';
@@ -444,7 +487,7 @@ function renderRep(){
   $('#carCount').textContent=r.carousel.length+' slides';
   $('#reelHook').textContent=r.reel.hook;
   $('#shots').innerHTML=r.reel.shots.map(s=>`<li><span class="t">${esc(s.t)}</span><div><b>${esc(s.onscreen)}</b><div class="meta">${esc(s.shot)}</div></div></li>`).join('');
-  $('#reelCap').textContent='Caption: '+r.reel.caption+(r.sound?`\nSound: ${r.sound.name} by ${r.sound.artist}`:'');$('#reelCap').style.whiteSpace='pre-line';
+  $('#reelCap').textContent='Caption: '+r.reel.caption+(r.sound?`\nSound: ${r.sound.name}${r.sound.artist?' by '+r.sound.artist:''}`:'');$('#reelCap').style.whiteSpace='pre-line';
   $('#stories').innerHTML=r.stories.map((s,i)=>frame(b,i+2,'Frame '+(i+1),s.text,s.sticker)).join('');
   renderCanva();
   $('#mail').innerHTML=`<b>Subject: ${esc(r.email.subject)}</b><span class="note">${esc(r.email.preview)}</span>\n\n${esc(r.email.body)}`;
@@ -482,7 +525,7 @@ $("#weekGrid").onclick=e=>{const t=e.target.closest('button');if(!t)return;const
   if(t.dataset.rp){const p=b.week.posts.find(x=>x.day===+t.dataset.rp);$('#repIdea').value=p.hook;go('repurpose')}};
 
 async function writeHooks(trend){const b=B(),idea=$('#hookIdea').value.trim(),fmt=$('#hookFmt').value;if(!idea){$('#hookIdea').focus();return}
-  const tr=trend?`\n\nTRENDING REFERENCE (a TikTok that got ${trend.mult||'many'}x its creator's usual views). Borrow its structure and opening move, never its wording or brand:\nHook text: ${trend.hook}\nFirst 3 seconds: ${trend.visual}\nConcept: ${trend.concept}\nFormat: ${trend.template} (${trend.style})\nAdapt this to the brand above. In each visual line, say how it mirrors the trend.`:'';
+  const tr=trend?`\n\nTRENDING REFERENCE (${trend.source==='TrendTok'?'trending on TikTok per TrendTok'+(trend.stat?', '+trend.stat:''):'a TikTok that got '+(trend.mult||'many')+'x its creator\'s usual views'}). Borrow its structure and opening move, never its wording or brand:\n`+[['Trend',trend.title],['Hook text',trend.hook],['Hashtag',trend.hashtag],['First 3 seconds',trend.visual],['Concept',trend.concept],['Format',[trend.template,trend.style].filter(Boolean).join(', ')]].filter(r=>r[1]).map(r=>r[0]+': '+r[1]).join('\n')+`\nAdapt this to the brand above. In each visual line, say how it mirrors the trend.`:'';
   if(trend)$('#hookStatus').scrollIntoView({behavior:'smooth',block:'center'});
   const v=await ask(`${ctx(b)}${tr}\n\nTASK: Write 6 scroll-stopping hooks for a ${fmt} about: "${idea}". One each of these types, in this order: Contrarian, Number, Curiosity, Pain point, POV, Result. Each hook under 10 words. For each, add a one-line visual for the first 2 seconds (what the viewer sees). If reference photos are attached, match the visuals to that person and setting.\nReturn JSON only: {"items":[{"type":"","hook":"","visual":""}]}`,$('#hookStatus'),$('#hookGo'),true);
   if(v&&Array.isArray(v.items)){b.hooks={idea,fmt,trend:trend?'@'+trend.handle:'',items:v.items.slice(0,6).map(x=>({type:String(x.type||''),hook:String(x.hook||''),visual:String(x.visual||'')}))};save();renderHooks()}}
@@ -499,7 +542,7 @@ $('#repForm').onsubmit=async e=>{e.preventDefault();const b=B(),idea=$('#repIdea
   if(v&&Array.isArray(v.carousel)&&v.reel&&v.email){const S2=x=>String(x??'');
     b.rep={idea,sound:b.rep&&b.rep.sound,carousel:v.carousel.map(s=>({stage:S2(s.stage),head:S2(s.head),body:S2(s.body)})),reel:{hook:S2(v.reel.hook),shots:(v.reel.shots||[]).map(s=>({t:S2(s.t),shot:S2(s.shot),onscreen:S2(s.onscreen)})),caption:S2(v.reel.caption)},stories:(v.stories||[]).map(s=>({text:S2(s.text),sticker:S2(s.sticker)})),email:{subject:S2(v.email.subject),preview:S2(v.email.preview),body:S2(v.email.body)}};save();renderRep()}};
 document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=()=>{const r=B().rep;if(!r||!r.carousel)return;const k=btn.dataset.copy;
-  const t=k==='carousel'?r.carousel.map((s,i)=>`Slide ${i+1} (${s.stage})\n${s.head}\n${s.body}`).join('\n\n'):k==='reel'?`HOOK: ${r.reel.hook}\n\n`+r.reel.shots.map(s=>`${s.t}  ${s.onscreen}\n   Film: ${s.shot}`).join('\n')+`\n\nCaption: ${r.reel.caption}`+(r.sound?`\nSound: ${r.sound.name} by ${r.sound.artist} (${r.sound.url})`:''):k==='stories'?r.stories.map((s,i)=>`Frame ${i+1}: ${s.text}${s.sticker?' ['+s.sticker+']':''}`).join('\n'):`Subject: ${r.email.subject}\nPreview: ${r.email.preview}\n\n${r.email.body}`;copy(t,btn)});
+  const t=k==='carousel'?r.carousel.map((s,i)=>`Slide ${i+1} (${s.stage})\n${s.head}\n${s.body}`).join('\n\n'):k==='reel'?`HOOK: ${r.reel.hook}\n\n`+r.reel.shots.map(s=>`${s.t}  ${s.onscreen}\n   Film: ${s.shot}`).join('\n')+`\n\nCaption: ${r.reel.caption}`+(r.sound?`\nSound: ${r.sound.name}${r.sound.artist?' by '+r.sound.artist:''}${r.sound.url?' ('+r.sound.url+')':''}`:''):k==='stories'?r.stories.map((s,i)=>`Frame ${i+1}: ${s.text}${s.sticker?' ['+s.sticker+']':''}`).join('\n'):`Subject: ${r.email.subject}\nPreview: ${r.email.preview}\n\n${r.email.body}`;copy(t,btn)});
 const car=$('#car');const step=d=>car.scrollBy({left:d*(car.firstElementChild?.offsetWidth+12||300),behavior:'smooth'});
 $('#carPrev').onclick=()=>step(-1);$('#carNext').onclick=()=>step(1);car.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
 
