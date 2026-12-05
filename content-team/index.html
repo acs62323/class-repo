@@ -129,6 +129,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .take video,.take img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .take .lbl{position:absolute;top:12px;left:12px;background:#000b;color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;z-index:1}
 .take .empty{padding:24px;color:var(--mut);font-size:15px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px;margin-top:12px}
+.tk{padding:0;min-height:0;border-radius:10px;border:2px solid transparent;background:var(--panel);overflow:hidden;display:grid;text-align:left;font:500 11px/1.25 var(--body);color:var(--ink);cursor:pointer}
+.tk img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.tk span{padding:4px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk[aria-pressed=true]{border-color:var(--red)}
+.libacts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
 .upl{margin-top:12px;display:inline-flex;align-items:center;cursor:pointer}
 .bstack{display:grid;gap:26px}
 .blk h3{font:600 13px/1 var(--body);color:var(--mut);margin:0 0 10px}
@@ -193,7 +199,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="row"><button id="delBrand">Delete client</button></div>
   </div>
   <div class="twocol">
-    <div><div class="take" id="takeB"></div><label class="btn sm upl" for="takeInB" tabindex="0" role="button">Add your take</label><input type="file" id="takeInB" accept="video/*,image/*" hidden><p class="note" style="margin-top:8px">A short raw clip or photo of you. Hooks get laid over frames from it.</p></div>
+    <div><div class="take" id="takeB"></div><div class="lib" id="libB"></div><label class="btn sm upl" for="takeInB" tabindex="0" role="button">Add takes</label><input type="file" id="takeInB" accept="video/*,image/*" multiple hidden><p class="note" style="margin-top:8px">Short raw clips or photos of you, up to 10. Tap one to make it your active take.</p></div>
     <form id="brandForm" class="bstack">
       <div class="blk"><h3>Colours</h3><div class="sw" id="sw"></div><button type="button" class="sm" id="burg" style="margin-top:12px">Use burgundy palette</button></div>
       <div class="blk"><h3>Fonts</h3><div class="fonts">
@@ -223,7 +229,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div><h1>Six hooks <span class="script">one take</span></h1><p>One idea, six ways to open it, each laid over a frame from your take.</p></div>
   </div>
   <div class="twocol">
-    <div><div class="take" id="takeH"></div><label class="btn sm upl" for="takeInH" tabindex="0" role="button">Add your take</label><input type="file" id="takeInH" accept="video/*,image/*" hidden></div>
+    <div><div class="take" id="takeH"></div><div class="lib" id="libH"></div><label class="btn sm upl" for="takeInH" tabindex="0" role="button">Add takes</label><input type="file" id="takeInH" accept="video/*,image/*" multiple hidden><p class="note" style="margin-top:8px">Tap a take to put your hooks on it.</p></div>
     <div>
       <form id="hookForm" class="row">
         <div class="grow"><label for="hookIdea">Idea</label><input id="hookIdea" placeholder="What is the post about?"></div>
@@ -366,7 +372,7 @@ const mkCarolina=()=>({id:CAROLINA,name:"Carolina's UGC",voice:'',client:'',offe
 function seed(){if(!Array.isArray(S.seeded))S.seeded=[];if(S.seeded.includes(CAROLINA))return false;S.seeded.push(CAROLINA);
   if(!S.brands[CAROLINA]){S.brands={[CAROLINA]:mkCarolina(),...S.brands};S.current=CAROLINA}return true}
 seed();
-let photos={},takes={};const takeVid={};
+let photos={},takes={},tf={};const takeVid={};
 const B=()=>S.brands[S.current];
 
 /* ---------- storage ---------- */
@@ -375,6 +381,7 @@ const LS='ct-state-v1';
 try{const raw=localStorage.getItem(LS);if(raw){const v=JSON.parse(raw);if(v&&v.brands&&v.brands[v.current]){S=v;seed()}}}catch(e){}
 try{const raw=localStorage.getItem(LS+'-photos');if(raw)photos=JSON.parse(raw)||{}}catch(e){}
 try{const raw=localStorage.getItem(LS+'-takes');if(raw)takes=JSON.parse(raw)||{}}catch(e){}
+try{const raw=localStorage.getItem(LS+'-tf');if(raw)tf=JSON.parse(raw)||{}}catch(e){}
 const inflight={},again={},timers={};
 async function write(key,data){
   if(!db)return;
@@ -389,10 +396,12 @@ function save(id=S.current){try{renderSteps()}catch(e){}
   clearTimeout(timers[id]);
   timers[id]=setTimeout(()=>{if(S.brands[id])write('b-'+id,S.brands[id]);write('index',{current:S.current,ids:Object.keys(S.brands),seeded:S.seeded||[]})},700);
 }
-function saveTakes(id=S.current){
-  try{localStorage.setItem(LS+'-takes',JSON.stringify(takes))}catch(e){}
-  write('t-'+id,{list:takes[id]||[]});
-}
+const tkey=(bid,tid)=>bid+':'+tid;
+function saveTake(bid,tid){try{localStorage.setItem(LS+'-tf',JSON.stringify(tf))}catch(e){}write('tk-'+bid+'-'+tid,{list:tf[tkey(bid,tid)]||[]})}
+function dropTake(bid,tid){delete tf[tkey(bid,tid)];try{localStorage.setItem(LS+'-tf',JSON.stringify(tf))}catch(e){}if(db)db.collection(base).doc('tk-'+bid+'-'+tid).delete().catch(()=>{})}
+/* one-time move from the single-take format */
+function migrateTakes(b,list){if(b.takeList||!Array.isArray(list)||!list.length)return false;const tid='k1';b.takeList=[{tid,name:'Take 1',dur:b.takeDur||0}];b.activeTake=tid;tf[tkey(b.id,tid)]=list.filter(okImg);delete b.takeDur;return true}
+function migrateAll(){let ch=[];for(const b of Object.values(S.brands))if(migrateTakes(b,takes[b.id]))ch.push(b.id);if(ch.length){takes={};try{localStorage.removeItem(LS+'-takes')}catch(e){};ch.forEach(id=>{save(id);saveTake(id,'k1')})}}
 function savePhotos(id=S.current){
   try{localStorage.setItem(LS+'-photos',JSON.stringify(photos))}catch(e){}
   write('p-'+id,{list:photos[id]||[]});
@@ -406,12 +415,14 @@ function savePhotos(id=S.current){
     const t=setTimeout(()=>{$('#saveNote').textContent='Your saved clients can\'t be reached yet. Showing this browser\'s copy.'},10000);
     const idx=await db.collection(base).doc('index').get();
     clearTimeout(t);
-    if(!idx.exists){Object.keys(S.brands).forEach(id=>save(id));Object.keys(photos).forEach(k=>savePhotos(k));Object.keys(takes).forEach(k=>saveTakes(k));return}
-    const v=idx.data();const brands={};
+    if(!idx.exists){Object.keys(S.brands).forEach(id=>save(id));Object.keys(photos).forEach(k=>savePhotos(k));for(const b of Object.values(S.brands))(b.takeList||[]).forEach(t=>saveTake(b.id,t.tid));return}
+    const v=idx.data();const brands={},mig=[];
     for(const id of v.ids||[]){const d=await db.collection(base).doc('b-'+id).get();if(d.exists)brands[id]=structuredClone(d.data())
       const p=await db.collection(base).doc('p-'+id).get();if(p.exists)photos[id]=[...(p.data().list||[])]
-      const tk=await db.collection(base).doc('t-'+id).get();if(tk.exists)takes[id]=[...(tk.data().list||[])]}
-    if(Object.keys(brands).length){S={current:brands[v.current]?v.current:Object.keys(brands)[0],brands,seeded:Array.isArray(v.seeded)?[...v.seeded]:[]};if(seed())save(CAROLINA);renderAll()}
+      const b2=brands[id];if(b2&&Array.isArray(b2.takeList)){for(const t of b2.takeList){const d=await db.collection(base).doc('tk-'+id+'-'+t.tid).get();if(d.exists)tf[tkey(id,t.tid)]=[...(d.data().list||[])]}}
+      else if(b2){const old=await db.collection(base).doc('t-'+id).get();if(old.exists&&migrateTakes(b2,[...(old.data().list||[])])){saveTake(id,'k1');mig.push(id);db.collection(base).doc('t-'+id).delete().catch(()=>{})}}}
+    if(Object.keys(brands).length){S={current:brands[v.current]?v.current:Object.keys(brands)[0],brands,seeded:Array.isArray(v.seeded)?[...v.seeded]:[]};if(seed())save(CAROLINA);mig.forEach(id=>save(id));renderAll()}
+    for(const b of Object.values(S.brands))for(const t of (b.takeList||[]))if(!tf[tkey(b.id,t.tid)]){const d=await db.collection(base).doc('tk-'+b.id+'-'+t.tid).get();if(d.exists)tf[tkey(b.id,t.tid)]=[...(d.data().list||[])]}
   }catch(e){db=null}
 })();
 
@@ -568,7 +579,13 @@ $('#ttGo').onclick=async e=>{const b=B(),text=$('#ttText').value.trim(),files=[.
 
 /* ---------- render ---------- */
 const col=(b,i)=>b.colors[i%b.colors.length]||'#111';
-const pool=(b,first)=>{const t=(takes[b.id]||[]).filter(okImg),p=(photos[b.id]||[]).filter(okImg);return first==='take'?t.concat(p):p.concat(t)};
+const takeFrames=(b,tid)=>(tf[tkey(b.id,tid)]||[]).filter(okImg);
+const activeTake=b=>{const L=b.takeList||[];return L.find(t=>t.tid===b.activeTake)||L[0]||null};
+const mix=lists=>{const out=[],m=Math.max(0,...lists.map(l=>l.length));for(let i=0;i<m;i++)for(const l of lists)if(l[i])out.push(l[i]);return out};
+const pool=(b,first)=>{const ph=(photos[b.id]||[]).filter(okImg),L=(b.takeList||[]).map(t=>takeFrames(b,t.tid)).filter(l=>l.length);
+  if(first==='take'){const a=activeTake(b),af=a?takeFrames(b,a.tid):[];return (af.length?af:mix(L)).concat(ph)}
+  return mix(ph.length?[ph,...L]:L)};
+const mmss=d=>d?`${Math.floor(d/60)}:${String(Math.round(d%60)).padStart(2,'0')}`:'';
 const fvars=b=>{const f=fontsOf(b);return `--fhead:'${f.head}';--facc:'${f.acc}';`};
 function txt(text,style){const w=String(text||'').trim().split(/\s+/).filter(Boolean);
   if(style==='Bold caps')return `<p class="ft t-caps">${esc(text)}</p>`;
@@ -579,11 +596,15 @@ function txt(text,style){const w=String(text||'').trim().split(/\s+/).filter(Boo
 function frame(b,i,top,text,tag,extra='',o={}){const P=o.pool||pool(b);const img=P.length?P[i%P.length]:'';const c=col(b,i);
   const bg=img?`background-image:linear-gradient(180deg,rgba(20,4,8,.35),rgba(20,4,8,0) 32%,rgba(20,4,8,0) 52%,rgba(20,4,8,.62)),url(${img})`:`background:${esc(c)};color:${fg(c)}`;
   return `<div class="frame${img?' ph':''}" style="${fvars(b)}${bg}">${o.badge?`<span class="badge">${o.badge}</span>`:''}<span class="tag">${o.pill?`<span class="tpill">${esc(o.pill)}</span> `:''}${esc(top)}</span>${txt(text,o.style||'Serif + italic')}<div class="bot"><span class="tag">${esc(tag)}</span>${extra}</div></div>`}
-function renderTake(el){const b=B(),v=takeVid[b.id],t=(takes[b.id]||[]).filter(okImg),ph=(photos[b.id]||[]).filter(okImg);
-  const dur=b.takeDur?` · 0:${String(Math.round(b.takeDur)).padStart(2,'0')}`:'';
-  if(v)el.innerHTML=`<span class="lbl">Your take${esc(dur)}</span><video src="${esc(v)}" muted loop playsinline autoplay controls></video>`;
-  else if(t.length||ph.length)el.innerHTML=`<span class="lbl">Your take${t.length&&dur?esc(dur):''}</span><img alt="Your take" src="${t[0]||ph[0]}">`;
-  else el.innerHTML='<p class="empty">Add your take: a short raw clip of you talking to camera, or a photo.</p>'}
+function renderTake(el,lib){const b=B(),a=activeTake(b),ph=(photos[b.id]||[]).filter(okImg);
+  const fr=a?takeFrames(b,a.tid):[],v=a&&takeVid[tkey(b.id,a.tid)],lbl=a?`${a.name}${a.dur?' · '+mmss(a.dur):''}`:'';
+  if(v)el.innerHTML=`<span class="lbl">${esc(lbl)}</span><video src="${esc(v)}" muted loop playsinline autoplay controls></video>`;
+  else if(fr.length)el.innerHTML=`<span class="lbl">${esc(lbl)}</span><img alt="${esc(a.name)}" src="${fr[0]}">`;
+  else if(ph.length)el.innerHTML=`<span class="lbl">Photo</span><img alt="Brand photo" src="${ph[0]}">`;
+  else el.innerHTML='<p class="empty">Add your takes: short raw clips of you talking to camera, or photos.</p>';
+  if(!lib)return;const L=b.takeList||[];
+  lib.innerHTML=L.length>1||a?L.map(t=>{const f=takeFrames(b,t.tid)[0];const on=a&&t.tid===a.tid;return `<button type="button" class="tk" data-tk="${esc(t.tid)}" aria-pressed="${on}" title="${esc(t.name)}${t.dur?' · '+esc(mmss(t.dur)):''}">${f?`<img alt="" src="${f}">`:''}<span>${esc(t.name)}</span></button>`}).join('')+
+    (a?`<div class="libacts">${L.length} of 10 takes · <button type="button" class="sm" data-tren="${esc(a.tid)}">Rename</button><button type="button" class="sm" data-tdel="${esc(a.tid)}">Remove</button></div>`:''):''}
 
 function renderWeek(){
   const b=B();if(!b.week)b.week={start:monday(),posts:[]};
@@ -601,7 +622,7 @@ function renderWeek(){
 function renderHooks(){
   const b=B(),h=b.hooks||{items:[]};
   $('#hookIdea').value=h.idea||'';if(h.fmt)$('#hookFmt').value=h.fmt;
-  const tp=pool(b,'take');renderTake($('#takeH'));
+  const tp=pool(b,'take');renderTake($('#takeH'),$('#libH'));
   $("#hookGrid").innerHTML=h.items.length?h.items.map((x,i)=>`<div>${frame(b,i,'',x.hook,'','',{badge:i+1,style:HSTYLES[i%6],pool:tp})}<p class="meta"><b>${esc(HSTYLES[i%6])}</b> · ${esc(x.type)}</p><p class="meta">${esc(x.visual)}</p><div class="cardacts"><button class="sm" data-hc="${i}">Copy</button><button class="sm" data-hw="${i}">Add to week</button><button class="sm" data-hr="${i}">Repurpose</button></div></div>`).join(''):'<p class="note">Type an idea and press Write 6 hooks.</p>';
 }
 function renderRep(){
@@ -637,7 +658,7 @@ function renderBrand(){
   $('#bKit').innerHTML='<option value="">None: use the colours above</option>'+(b.canvaKit?`<option value="${esc(b.canvaKit)}" selected>${esc(b.canvaKitName||'Saved kit')}</option>`:'');
   $('#sw').innerHTML=b.colors.map((c,i)=>`<label class="swc"><input type="color" id="c${i}" value="${esc(c)}" aria-label="Colour ${i+1}"><span>${esc(CNAMES[String(c).toLowerCase()]||c)}</span></label>`).join('');
   const f=fontsOf(b);[['fHead','head','aaH'],['fBody','body','aaB'],['fAcc','acc','aaA']].forEach(([id,k,aa])=>{$('#'+id).innerHTML=FONTS[k].map(n=>`<option${n===f[k]?' selected':''}>${esc(n)}</option>`).join('');$('#'+aa).style.fontFamily=`'${f[k]}'`});
-  renderTake($('#takeB'));
+  renderTake($('#takeB'),$('#libB'));
   $('#photos').innerHTML=(photos[b.id]||[]).map((u,i)=>`<figure><img alt="Reference ${i+1}" src="${u.startsWith('data:image/')?esc(u):''}"><button type="button" data-dp="${i}" aria-label="Remove photo">×</button></figure>`).join('')||'<p class="note">No photos yet.</p>';
 }
 function renderSel(){$('#brandSel').innerHTML=Object.values(S.brands).map(b=>`<option value="${esc(b.id)}"${b.id===S.current?' selected':''}>${esc(b.name)}</option>`).join('')}
@@ -703,17 +724,30 @@ $('#bPhotos').onchange=async e=>{const id=S.current;photos[id]=photos[id]||[];
   e.target.value='';savePhotos(id);renderBrand()};
 async function shrinkImg(src,max){const img=src instanceof Blob?await createImageBitmap(src).catch(()=>null):src;if(!img)return null;const w=img.videoWidth||img.width,h=img.videoHeight||img.height;const s=Math.min(1,max/Math.max(w,h));
   const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}
-async function addTake(file,statusEl){if(!file)return;const id=S.current,b=B();statusEl.className='status';statusEl.textContent='Reading your take…';
-  try{if(file.type.startsWith('image/')){const u=await shrinkImg(file,420);if(!u)throw 0;takes[id]=[u];delete takeVid[id];b.takeDur=0}
-    else{const url=URL.createObjectURL(file);const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
-      await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=rej;setTimeout(rej,8000)});
-      const d=isFinite(v.duration)&&v.duration>0?v.duration:1;const out=[];
-      for(let k=0;k<6;k++){v.currentTime=Math.min(d-0.05,d*(k+0.5)/6);await new Promise(r=>{v.onseeked=r;setTimeout(r,2500)});const u=await shrinkImg(v,420);if(u)out.push(u)}
-      if(!out.length)throw 0;takes[id]=out;takeVid[id]=url;b.takeDur=d}
-    saveTakes(id);save(id);renderAll();statusEl.textContent='Take added. Hooks now sit on frames from it.'}
-  catch(e){statusEl.className='status err';statusEl.textContent='That file could not be read here. Try a short MP4 or MOV, or a photo.'}}
-$('#takeInB').onchange=e=>{addTake(e.target.files[0],$('#brandStatus'));e.target.value=''};
-$('#takeInH').onchange=e=>{addTake(e.target.files[0],$('#hookStatus'));e.target.value=''};
+async function readTake(file){
+  if(file.type.startsWith('image/')){const u=await shrinkImg(file,340);if(!u)throw 0;return{frames:[u],dur:0,url:''}}
+  const url=URL.createObjectURL(file);const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+  try{await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=rej;setTimeout(rej,8000)})}catch(e){URL.revokeObjectURL(url);throw e}
+  const d=isFinite(v.duration)&&v.duration>0?v.duration:1;const out=[];
+  for(let k=0;k<6;k++){v.currentTime=Math.min(d-0.05,d*(k+0.5)/6);await new Promise(r=>{v.onseeked=r;setTimeout(r,2500)});const u=await shrinkImg(v,340);if(u)out.push(u)}
+  if(!out.length){URL.revokeObjectURL(url);throw 0}return{frames:out,dur:d,url}}
+async function addTakes(files,statusEl){files=[...files];if(!files.length)return;const id=S.current,b=B();b.takeList=b.takeList||[];
+  const room=10-b.takeList.length;if(room<=0){statusEl.className='status err';statusEl.textContent='You have 10 takes. Remove one to add another.';return}
+  const list=files.slice(0,room);let ok=0,bad=0;busy(true,'Reading your takes…');
+  for(let n=0;n<list.length;n++){const f=list[n];statusEl.className='status';statusEl.textContent=`Reading take ${n+1} of ${list.length}…`;
+    try{const r=await readTake(f);const tid=uid();const nm=(f.name||'Take').replace(/\.[^.]+$/,'').slice(0,24)||'Take '+(b.takeList.length+1);
+      b.takeList.push({tid,name:nm,dur:Math.round(r.dur)});tf[tkey(id,tid)]=r.frames;if(r.url)takeVid[tkey(id,tid)]=r.url;b.activeTake=tid;saveTake(id,tid);ok++}
+    catch(e){bad++}}
+  busy(false);save(id);renderAll();
+  statusEl.className=bad&&!ok?'status err':'status';
+  statusEl.textContent=(ok?`Added ${ok} take${ok>1?'s':''}. The last one is now your active take.`:'')+(bad?` ${bad} file${bad>1?'s':''} couldn't be read here. Try MP4, or open the page in Safari for iPhone videos.`:'')+(files.length>room?` Only ${room} fit, the limit is 10.`:'')}
+$('#takeInB').onchange=e=>{addTakes(e.target.files,$('#brandStatus'));e.target.value=''};
+$('#takeInH').onchange=e=>{addTakes(e.target.files,$('#hookStatus'));e.target.value=''};
+function libClick(e){const t=e.target.closest('button');if(!t)return;const b=B();
+  if(t.dataset.tk){b.activeTake=t.dataset.tk;save();renderAll();return}
+  if(t.dataset.tren){const k=b.takeList.find(x=>x.tid===t.dataset.tren);openDlg('Rename take','Take name',k.name,v=>{k.name=v.slice(0,24);save();renderAll()});return}
+  if(t.dataset.tdel){const tid=t.dataset.tdel,k=b.takeList.find(x=>x.tid===tid);openDlg('Remove '+k.name+'?','Type REMOVE to confirm','',v=>{if(v.toUpperCase()!=='REMOVE')return;b.takeList=b.takeList.filter(x=>x.tid!==tid);dropTake(b.id,tid);const u=takeVid[tkey(b.id,tid)];if(u){URL.revokeObjectURL(u);delete takeVid[tkey(b.id,tid)]}if(b.activeTake===tid)b.activeTake=b.takeList[0]?.tid||'';save();renderAll()})}}
+$('#libB').onclick=libClick;$('#libH').onclick=libClick;
 $('#photos').onclick=e=>{const t=e.target.closest('[data-dp]');if(!t)return;photos[S.current].splice(+t.dataset.dp,1);savePhotos();renderBrand()};
 
 $('#brandSel').onchange=e=>{S.current=e.target.value;save();renderAll()};
@@ -724,12 +758,12 @@ $('#newBrand').onclick=()=>openDlg('New client','Brand name','',name=>{const id=
   S.brands[id]={id,name,voice:'',client:'',offer:'',pillars:'',platforms:'TikTok, Instagram',colors:BURG.slice(),posts:'',hooks:{idea:'',fmt:'Reel',items:[]},week:{start:monday(),posts:[]},rep:null};
   S.current=id;save(id);renderAll();go('brand');$('#bVoice').focus()});
 $('#delBrand').onclick=()=>{const ids=Object.keys(S.brands);if(ids.length<2){$('#brandStatus').textContent='Add another client before deleting this one.';return}
-  const b=B();openDlg('Delete '+b.name+'?','Type DELETE to confirm','',v=>{if(v!=='DELETE')return;const id=b.id;delete S.brands[id];delete photos[id];S.current=Object.keys(S.brands)[0];
+  const b=B();openDlg('Delete '+b.name+'?','Type DELETE to confirm','',v=>{if(v!=='DELETE')return;const id=b.id;(S.brands[id].takeList||[]).forEach(t=>dropTake(id,t.tid));delete S.brands[id];delete photos[id];S.current=Object.keys(S.brands)[0];
     if(db){db.collection(base).doc('b-'+id).delete().catch(()=>{});db.collection(base).doc('p-'+id).delete().catch(()=>{})}
     try{localStorage.setItem(LS+'-photos',JSON.stringify(photos))}catch(e){}save();renderAll()})};
 
 document.querySelectorAll('label.upl').forEach(l=>l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.getElementById(l.htmlFor).click()}});
-renderAll();route();
+migrateAll();renderAll();route();
 }
 </script>
 </body>
