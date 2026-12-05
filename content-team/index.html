@@ -5,27 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Content Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap">
 <style>
-/* VOICE everyday work tool for a creator running client brands
+/* VOICE everyday work tool for a creator running client brands, in her own burgundy brand kit
    IDEA a production flatplan: every post drawn as its real 9:16 or 4:5 frame, in the client's own colours
    PICTURE the week as seven phone frames; hooks as six frames; the carousel as a swipeable strip
-   COLOUR white ground, near-black ink, signal red accent; post frames take the active brand's palette
-   TYPE Archivo Expanded 800 for titles and frame text, Archivo for everything else
+   COLOUR ivory ground, burgundy ink, wine accent, blush panels, sage for approved; night is deep burgundy
+   TYPE Playfair Display for titles and frame text, Jost for everything else
    LAYOUT top bar (client + tabs), then the working board full width; phone stacks title, frames, controls */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e2e2e2,#2a2a2a);--panel:light-dark(#f5f5f4,#181818);--red:#e4002b;--ok:#00a05a}
+:root{color-scheme:light dark;--bg:light-dark(#f7f0e9,#1c0b0e);--ink:light-dark(#471016,#f4ece4);--mut:light-dark(#7d5a55,#cbb0a9);--line:light-dark(#e6d5c9,#3f2227);--panel:light-dark(#efe1d6,#2a1418);--red:light-dark(#6c2126,#d6a39d);--ok:#5f7f63;--onred:light-dark(#f7f0e9,#1c0b0e);--disp:"Playfair Display",Georgia,serif;--body:Jost,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.disp{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+h1,h2,.disp{font-family:var(--disp);font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0}
 h1{font-size:clamp(28px,4vw,44px);text-wrap:balance}
 h2{font-size:22px}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 header{border-top:6px solid var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:12px}
-.logo{font-size:20px}
+.logo{font-size:22px;display:flex;align-items:center;gap:8px}
+.bow{color:var(--red);flex:none}
 .client{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
@@ -36,11 +37,11 @@ section.view.on{display:block}
 .head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}
 .head p{color:var(--mut);max-width:60ch;margin-top:8px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button,.btn{font:600 15px/1 Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-button.go{background:var(--red);border-color:var(--red);color:#fff}
+button,.btn{font:600 15px/1 var(--body);min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:var(--onred)}
 button.sm{min-height:36px;padding:0 12px;font-size:13px}
 button:disabled{opacity:.5;cursor:wait}
-input,select,textarea{font:16px/1.4 Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input,select,textarea{font:16px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 textarea{min-height:96px;resize:vertical}
 label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .grow{flex:1 1 280px}
@@ -52,7 +53,7 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .hooks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .frame{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px var(--line)}
 .frame .ft{font-size:clamp(13px,1.25vw,17px);line-height:1.12}
-.frame .tag{font:600 12px/1.2 Archivo,sans-serif;opacity:.85}
+.frame .tag{font:600 12px/1.2 var(--body);opacity:.85}
 .frame .bot{display:flex;justify-content:space-between;align-items:end;gap:6px}
 .day{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;justify-content:space-between}
 .chk{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font-size:16px;flex:none}
@@ -69,11 +70,11 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .slide{box-shadow:inset 0 0 0 1px var(--line);flex:0 0 min(78%,300px);scroll-snap-align:start;aspect-ratio:4/5;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
 .slide .disp{font-size:clamp(20px,2.4vw,28px)}
-.slide .stg{font:600 13px/1 Archivo,sans-serif;opacity:.8}
+.slide .stg{font:600 13px/1 var(--body);opacity:.8}
 .slide .bd{font-size:15px;line-height:1.35;opacity:.92}
 .shots{list-style:none;margin:0;padding:0}
 .shots li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.shots .t{font:800 17px/1.2 Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.shots .t{font:700 17px/1.2 var(--disp);white-space:nowrap}
 .stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
 .mail{background:var(--panel);border-radius:14px;padding:18px;white-space:pre-wrap}
 .mail b{display:block}
@@ -81,15 +82,15 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .trend{border-top:3px solid var(--ink);padding-top:14px;margin-bottom:32px}
 .tlist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px}
 .tlist li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.tlist .x{font:800 22px/1 Archivo,sans-serif;font-stretch:112%;color:var(--red);white-space:nowrap}
+.tlist .x{font:700 24px/1 var(--disp);color:var(--red);white-space:nowrap}
 .tlist .x.w{font-size:18px}
-.tlist .x small{overflow-wrap:anywhere;display:block;font:500 12px/1.3 Archivo,sans-serif;color:var(--mut);margin-top:4px}
+.tlist .x small{overflow-wrap:anywhere;display:block;font:500 12px/1.3 var(--body);color:var(--mut);margin-top:4px}
 .tlist .h{font-weight:700;font-size:17px;line-height:1.3}
 .tlist a{color:var(--ink)}
 .ttbox{background:var(--panel);border-radius:14px;padding:16px;margin-top:12px}
 .vq{margin-top:8px}
 .vq summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
-.src{font:600 12px/1 Archivo,sans-serif;padding:3px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.src{font:600 12px/1 var(--body);padding:3px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 /* brand */
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px}
 .full{grid-column:1/-1}
@@ -110,7 +111,7 @@ dialog::backdrop{background:#0008}
 </head>
 <body>
 <header><div class="wrap bar">
-  <span class="disp logo">Content Team</span>
+  <span class="disp logo"><svg class="bow" viewBox="0 0 40 28" width="30" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12C14 4 4 2 4 9s10 6 16 3"/><path d="M20 12c6-8 16-10 16-3s-10 6-16 3"/><path d="M19 13l-7 13M21 13l7 13"/></g><circle cx="20" cy="12.5" r="3" fill="currentColor"/></svg>Content Team</span>
   <div class="client">
     <label for="brandSel" class="note" style="margin:0">Client</label>
     <select id="brandSel" style="width:auto;min-height:44px"></select>
@@ -212,7 +213,7 @@ dialog::backdrop{background:#0008}
     <div class="full"><label for="bClient">Ideal client</label><textarea id="bClient"></textarea></div>
     <div><label for="bOffer">Offer and call to action</label><textarea id="bOffer"></textarea></div>
     <div><label for="bPillars">Content pillars (comma separated)</label><textarea id="bPillars"></textarea></div>
-    <div><label>Colours</label><div class="sw" id="sw"></div></div>
+    <div><label>Colours</label><div class="sw" id="sw"></div><button type="button" class="sm" id="burg" style="margin-top:10px">Use burgundy palette</button></div>
     <div><label for="bPlat">Platforms (comma separated)</label><input id="bPlat"></div>
     <div class="full"><label for="bKit">Canva brand kit for this client</label><div class="row"><select id="bKit" style="flex:1 1 240px"><option value="">None: use the colours above</option></select><button type="button" class="sm" id="loadKits">Load my Canva kits</button></div><p class="note" id="kitNote" style="margin-top:6px">Carousels sent to Canva use this kit's fonts, colours and logo.</p></div>
     <div class="full"><label for="bPosts">Best past posts or words they always use</label><textarea id="bPosts" style="min-height:120px"></textarea></div>
@@ -232,12 +233,13 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const BURG=['#471016','#6c2126','#a56b67','#d6a39d','#f4ece4'];
 const ARC=['Problem','Cost','Shift','System','Proof','Decision','CTA'];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const monday=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
 const parseYmd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12)};
 const lum=h=>{const n=parseInt(h.slice(1),16);const f=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
-const fg=h=>lum(h)>.4?'#111':'#fff';
+const fg=h=>lum(h)>.4?'#3b0d13':'#fbf6f1';
 
 const sample={id:'glowlab',name:'Glow Lab (sample)',voice:'warm, honest, playful',client:'Women 25 to 40 with busy mornings and sensitive skin. They have tried ten serums, trust none of them, and want a routine that takes under 3 minutes.',offer:'Barrier Repair Serum, $34. CTA: tap the link in bio, use code GLOW15.',pillars:'Skin myths, 3-minute routines, ingredient explainers, real results, behind the brand',platforms:'TikTok, Instagram, email',colors:['#f4d6cc','#1d1d1b','#e4002b','#9bb7a4','#ffffff'],posts:'"Your skin isn\'t broken. Your routine is loud."\n"Three steps. Three minutes. Done."',
 trends:{q:"simple skincare routine, sensitive skin",at:new Date(2026,11,5).getTime(),items:[{"handle":"missskena","caption":"NEVER MISS YOUR TONER! Make sure you remove anyyyyuy residue","views":"753.8K","mult":"100.4","url":"https://www.tiktok.com/@missskena/video/7711800565545716998","posted":"2026-11-24","concept":"A skincare enthusiast demonstrates that cleansing alone doesn't remove all dirt, using a toner to reveal residual grime on a cotton pad.","hook":"You think you double cleansed your face","visual":"A person with a satin bonnet rubbing cleanser on their face.","template":"demonstration with text overlay","style":"B-roll over static shots"},{"handle":"clarinsofficial","caption":"Want hands that feel like velvet?","views":"1.6M","mult":"388.7","url":"https://www.tiktok.com/@clarinsofficial/video/7707434683918798112","posted":"2026-11-12","concept":"A creator demonstrates a simple hand-care routine using two specific skincare products.","hook":"","visual":"Close-up of the creator holding two skincare bottles while looking at the camera.","template":"step by step product application montage","style":"B-roll over voiceover (skincare application)"},{"handle":"brendabliss16","caption":"Skincare","views":"459.9K","mult":"218.9","url":"https://www.tiktok.com/@brendabliss16/video/7707692580955294989","posted":"2026-11-13","concept":"A young woman discusses her skincare routine and recommended products while emphasizing her youthful appearance at 30.","hook":"Skincare must have as a 30 year old","visual":"Static close-up shot of the creator talking directly to the camera.","template":"product recommendation talking head","style":"Single-shot talking head"},{"handle":"shereeneidriss","caption":"Links on my latest YouTube  video! 🤍1,000 beauty budget? Here’s what I would NEVER waste my money on...","views":"78.5K","mult":"5.5","url":"https://www.tiktok.com/@shereeneidriss/video/7710689202052009229","posted":"2026-11-21","concept":"A dermatologist explains why 10 expensive beauty products are not worth the money based on scientific evidence.","hook":"$1000 Beauty Budget","visual":"Creator faces camera in a bathroom, gesturing with hands with text overlay present.","template":"expert-led listicle with visual overlays","style":"Talking head with graphic overlays"},{"handle":"mariammuladzee","caption":"Dry skin? Your sunscreen should hydrate, not make it worse! 💦☀️ Meet my new skincare essential — TOC...","views":"353.9K","mult":"8.4","url":"https://www.tiktok.com/@mariammuladzee/video/7709053826359102740","posted":"2026-11-17","concept":"A beauty influencer demonstrates the effectiveness of a specific sunscreen product by applying it and showing its condition 12 hours later.","hook":"POV: your sunscreen was the problem all along","visual":"Close-up shot of a woman pressing her finger into her cheek to show makeup texture, then transitioning to showing the product.","template":"product application and results showcase","style":"Close-up product demonstration with text overlays"}]},
@@ -552,6 +554,7 @@ $('#brandForm').oninput=e=>{const b=B();const m={bName:'name',bVoice:'voice',bCl
   save();$('#brandStatus').textContent='Saved.'};
 $('#brandForm').onchange=e=>{if(/^c\d$/.test(e.target.id)){renderWeek();renderHooks();renderRep()}};
 $('#brandForm').onsubmit=e=>e.preventDefault();
+$('#burg').onclick=()=>{B().colors=BURG.slice();save();renderAll();$('#brandStatus').textContent='Burgundy palette applied: burgundy, wine, rosewood, blush, ivory.'};
 $('#bPhotos').onchange=async e=>{const id=S.current;photos[id]=photos[id]||[];
   for(const f of [...e.target.files]){if(photos[id].length>=8)break;
     const img=await createImageBitmap(f).catch(()=>null);if(!img)continue;const s=Math.min(1,320/Math.max(img.width,img.height));
@@ -564,7 +567,7 @@ let dlgCb=null;const dlg=$('#dlg');
 function openDlg(title,lbl,val,cb){$('#dlgT').textContent=title;dlg.querySelector('label').textContent=lbl;$('#dlgIn').value=val;dlgCb=cb;dlg.showModal();$('#dlgIn').select()}
 dlg.onclose=()=>{const v=$('#dlgIn').value.trim();if(dlg.returnValue==='ok'&&v&&dlgCb)dlgCb(v);dlgCb=null};
 $('#newBrand').onclick=()=>openDlg('New client','Brand name','',name=>{const id=uid();
-  S.brands[id]={id,name,voice:'',client:'',offer:'',pillars:'',platforms:'TikTok, Instagram',colors:['#111111','#ffffff','#e4002b','#d9d9d9','#0a5cff'],posts:'',hooks:{idea:'',fmt:'Reel',items:[]},week:{start:monday(),posts:[]},rep:null};
+  S.brands[id]={id,name,voice:'',client:'',offer:'',pillars:'',platforms:'TikTok, Instagram',colors:BURG.slice(),posts:'',hooks:{idea:'',fmt:'Reel',items:[]},week:{start:monday(),posts:[]},rep:null};
   S.current=id;save(id);renderAll();go('brand');$('#bVoice').focus()});
 $('#delBrand').onclick=()=>{const ids=Object.keys(S.brands);if(ids.length<2){$('#brandStatus').textContent='Add another client before deleting this one.';return}
   const b=B();openDlg('Delete '+b.name+'?','Type DELETE to confirm','',v=>{if(v!=='DELETE')return;const id=b.id;delete S.brands[id];delete photos[id];S.current=Object.keys(S.brands)[0];
