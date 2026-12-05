@@ -77,6 +77,14 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
 .mail{background:var(--panel);border-radius:14px;padding:18px;white-space:pre-wrap}
 .mail b{display:block}
+/* trends */
+.trend{border-top:3px solid var(--ink);padding-top:14px;margin-bottom:32px}
+.tlist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px}
+.tlist li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tlist .x{font:800 22px/1 Archivo,sans-serif;font-stretch:112%;color:var(--red);white-space:nowrap}
+.tlist .x small{display:block;font:500 12px/1.3 Archivo,sans-serif;color:var(--mut);margin-top:4px}
+.tlist .h{font-weight:700;font-size:17px;line-height:1.3}
+.tlist a{color:var(--ink)}
 /* brand */
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px}
 .full{grid-column:1/-1}
@@ -114,7 +122,7 @@ dialog::backdrop{background:#0008}
     <div><h1 id="weekTitle">Week of Dec 7</h1><p id="weekSub">Seven posts, one per day. Tap the circle to approve. Swap any post you don't like.</p></div>
     <div class="row"><button id="planWeek" class="go">Plan my week</button><button id="copyWeek">Copy week</button></div>
   </div>
-  <div class="strip" id="week"></div>
+  <div class="strip" id="weekGrid"></div>
   <div class="prog"><span id="approvedTxt" class="note">0 of 7 approved</span><div class="track"><div class="fill" id="approvedBar" style="width:0"></div></div></div>
   <p class="status" id="weekStatus"></p>
 </section>
@@ -123,13 +131,23 @@ dialog::backdrop{background:#0008}
   <div class="head">
     <div><h1>Six hooks</h1><p>One idea in, six ways to open it. Pick the one that stops the scroll.</p></div>
   </div>
+  <div class="trend">
+    <h2>Trending on TikTok</h2>
+    <p class="note" style="margin-top:6px">Posts in this niche from the last 30 days that got far more views than the creator usually gets, from vidIQ. Each search uses 5 vidIQ credits.</p>
+    <form id="trendForm" class="row" style="margin-top:12px">
+      <div class="grow"><label for="trendQ">Niche or topic</label><input id="trendQ"></div>
+      <div style="align-self:end"><button class="go" id="trendGo">Find trending TikToks</button></div>
+    </form>
+    <p class="status" id="trendStatus"></p>
+    <ul class="tlist" id="trends"></ul>
+  </div>
   <form id="hookForm" class="row">
     <div class="grow"><label for="hookIdea">Idea</label><input id="hookIdea" placeholder="What is the post about?"></div>
     <div><label for="hookFmt">Format</label><select id="hookFmt"><option>Reel</option><option>Carousel</option><option>Story</option><option>Talking-head UGC</option></select></div>
     <div style="align-self:end"><button class="go" id="hookGo">Write 6 hooks</button></div>
   </form>
   <p class="status" id="hookStatus"></p>
-  <div class="hooks" id="hooks" style="margin-top:14px"></div>
+  <div class="hooks" id="hookGrid" style="margin-top:14px"></div>
 </section>
 
 <section class="view" id="v-repurpose">
@@ -194,6 +212,7 @@ const lum=h=>{const n=parseInt(h.slice(1),16);const f=x=>{x/=255;return x<=.0392
 const fg=h=>lum(h)>.4?'#111':'#fff';
 
 const sample={id:'glowlab',name:'Glow Lab (sample)',voice:'warm, honest, playful',client:'Women 25 to 40 with busy mornings and sensitive skin. They have tried ten serums, trust none of them, and want a routine that takes under 3 minutes.',offer:'Barrier Repair Serum, $34. CTA: tap the link in bio, use code GLOW15.',pillars:'Skin myths, 3-minute routines, ingredient explainers, real results, behind the brand',platforms:'TikTok, Instagram, email',colors:['#f4d6cc','#1d1d1b','#e4002b','#9bb7a4','#ffffff'],posts:'"Your skin isn\'t broken. Your routine is loud."\n"Three steps. Three minutes. Done."',
+trends:{q:"simple skincare routine, sensitive skin",at:new Date(2026,11,5).getTime(),items:[{"handle":"missskena","caption":"NEVER MISS YOUR TONER! Make sure you remove anyyyyuy residue","views":"753.8K","mult":"100.4","url":"https://www.tiktok.com/@missskena/video/7711800565545716998","posted":"2026-11-24","concept":"A skincare enthusiast demonstrates that cleansing alone doesn't remove all dirt, using a toner to reveal residual grime on a cotton pad.","hook":"You think you double cleansed your face","visual":"A person with a satin bonnet rubbing cleanser on their face.","template":"demonstration with text overlay","style":"B-roll over static shots"},{"handle":"clarinsofficial","caption":"Want hands that feel like velvet?","views":"1.6M","mult":"388.7","url":"https://www.tiktok.com/@clarinsofficial/video/7707434683918798112","posted":"2026-11-12","concept":"A creator demonstrates a simple hand-care routine using two specific skincare products.","hook":"","visual":"Close-up of the creator holding two skincare bottles while looking at the camera.","template":"step by step product application montage","style":"B-roll over voiceover (skincare application)"},{"handle":"brendabliss16","caption":"Skincare","views":"459.9K","mult":"218.9","url":"https://www.tiktok.com/@brendabliss16/video/7707692580955294989","posted":"2026-11-13","concept":"A young woman discusses her skincare routine and recommended products while emphasizing her youthful appearance at 30.","hook":"Skincare must have as a 30 year old","visual":"Static close-up shot of the creator talking directly to the camera.","template":"product recommendation talking head","style":"Single-shot talking head"},{"handle":"shereeneidriss","caption":"Links on my latest YouTube  video! 🤍1,000 beauty budget? Here’s what I would NEVER waste my money on...","views":"78.5K","mult":"5.5","url":"https://www.tiktok.com/@shereeneidriss/video/7710689202052009229","posted":"2026-11-21","concept":"A dermatologist explains why 10 expensive beauty products are not worth the money based on scientific evidence.","hook":"$1000 Beauty Budget","visual":"Creator faces camera in a bathroom, gesturing with hands with text overlay present.","template":"expert-led listicle with visual overlays","style":"Talking head with graphic overlays"},{"handle":"mariammuladzee","caption":"Dry skin? Your sunscreen should hydrate, not make it worse! 💦☀️ Meet my new skincare essential — TOC...","views":"353.9K","mult":"8.4","url":"https://www.tiktok.com/@mariammuladzee/video/7709053826359102740","posted":"2026-11-17","concept":"A beauty influencer demonstrates the effectiveness of a specific sunscreen product by applying it and showing its condition 12 hours later.","hook":"POV: your sunscreen was the problem all along","visual":"Close-up shot of a woman pressing her finger into her cheek to show makeup texture, then transitioning to showing the product.","template":"product application and results showcase","style":"Close-up product demonstration with text overlays"}]},
 hooks:{idea:'Why your 10-step routine is making your skin worse',fmt:'Reel',items:[
 {type:'Contrarian',hook:'Your skincare routine is the problem',visual:'Shelf of 10 products, swipe them all off'},
 {type:'Number',hook:'I cut my routine from 10 steps to 3',visual:'Before/after shelf split screen'},
@@ -286,15 +305,15 @@ let mcp=null;
 const intent='Turn a carousel from my content dashboard into an editable Canva design';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function findUrl(p){const d=p&&p.design;const u=d&&(d.edit_url||d.url);return typeof u==='string'&&u.startsWith('https://')?u:null}
-function canvaMsg(e,el){el.className='status err';const c=e&&e.code;
-  el.textContent=c==='server_not_connected'?'Add Canva in claude.ai Settings, Connectors, then try again.':
-    c==='needs_reauth'?'Reconnect Canva in claude.ai Settings, Connectors.':
-    c==='approval_required'||c==='not_in_manifest'?'Canva needs your OK for this page. Press the button again and choose Allow.':
-    c==='selection_required'?'You have more than one Canva connector. Pick one when claude.ai asks.':
-    c==='blocked_by_policy'?'Your organization blocks this Canva action.':
-    c==='tool_error'?'Canva could not make the design: '+String(e.message||'').slice(0,160):
-    c==='server_unavailable'||c==='upstream_error'?'Canva did not answer. Check Canva before trying again, the design may already be there.':
-    'Canva is not available in this view.'}
+function canvaMsg(e,el,sv='Canva'){el.className='status err';const c=e&&e.code;
+  el.textContent=c==='server_not_connected'?'Add '+sv+' in claude.ai Settings, Connectors, then try again.':
+    c==='needs_reauth'?'Reconnect '+sv+' in claude.ai Settings, Connectors.':
+    c==='approval_required'||c==='not_in_manifest'?sv+' needs your OK for this page. Press the button again and choose Allow.':
+    c==='selection_required'?'You have more than one '+sv+' connector. Pick one when claude.ai asks.':
+    c==='blocked_by_policy'?'Your organization blocks this '+sv+' action.':
+    c==='tool_error'?sv+' could not finish: '+String(e.message||'').slice(0,160):
+    c==='server_unavailable'||c==='upstream_error'?sv==='Canva'?'Canva did not answer. Check Canva before trying again, the design may already be there.':sv+' did not answer. Try again in a minute.':
+    sv+' is not available in this view.'}
 function renderCanva(){const r=B().rep,el=$('#canvaStatus');el.className='status';el.textContent='';
   if(r&&r.canva&&r.canva.url){el.innerHTML='';el.append('Last sent to Canva. ');const a=document.createElement('a');a.href=r.canva.url;a.textContent='Open the design';a.target='_blank';a.rel='noopener';el.append(a)}}
 $('#toCanva').onclick=async e=>{const b=B(),r=b.rep,el=$('#canvaStatus'),btn=e.currentTarget;
@@ -323,6 +342,37 @@ $('#loadKits').onclick=async()=>{const note=$('#kitNote');if(!mcp)return;note.cl
   catch(err){canvaMsg(err,note)}};
 $('#bKit').onchange=e=>{const b=B();b.canvaKit=e.target.value;b.canvaKitName=e.target.selectedOptions[0].textContent;save();$('#kitNote').textContent=b.canvaKit?'Saved. Carousels for this client use this kit.':'Saved. Carousels use the colours above.'};
 
+/* ---------- vidIQ trends ---------- */
+function parseTrends(t){const out=[];const parts=String(t).split(/\n(?=\*\*@)/);
+  for(const b of parts){const m=b.match(/^\s*\*\*@([^*\n]+)\*\*\s*[—-]\s*"([\s\S]*?)"\s*\n/);if(!m)continue;
+    const g=re=>{const x=b.match(re);return x?x[1].trim():''};
+    const hs=(b.split('**hook_0_3s**')[1]||'').split(/\n\s*\*\*/)[0];const hg=re=>{const x=hs.match(re);return x?x[1].trim():''};
+    const url=g(/(https:\/\/www\.tiktok\.com\/[^\s)]+)/);
+    out.push({handle:m[1].trim(),caption:m[2].replace(/#\S+/g,'').trim().slice(0,160),views:g(/([\d.,]+[KMB]?) views/),mult:g(/\(([\d.,]+)x their median/),
+      url:url.startsWith('https://www.tiktok.com/')?url:'',posted:g(/posted (\d{4}-\d{2}-\d{2})/),concept:g(/\*\*tiktok_concept\*\*:\s*(.+)/),
+      hook:hg(/text:\s*(.+)/),visual:hg(/visual:\s*(.+)/),template:g(/template:\s*(.+)/),style:g(/style:\s*(.+)/)})}
+  return out}
+function renderTrends(){const b=B(),tr=b.trends;$('#trendQ').value=tr?.q||(b.pillars||'').split(',')[0].trim()||b.name;
+  const el=$('#trends');if(!tr||!tr.items.length){el.innerHTML='';return}
+  el.innerHTML=tr.items.map((x,i)=>`<li><span class="x">${esc(x.mult?Math.round(parseFloat(String(x.mult).replace(/,/g,'')))+'x':'')}<small>${esc(x.views)} views</small></span><div>
+    <p class="h">${esc(x.hook||x.caption||x.concept)}</p><p class="meta">${esc(x.concept)}</p>
+    <p class="meta">${esc([x.template,'@'+x.handle,x.posted].filter(Boolean).join(' · '))}${x.url?` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Watch</a>`:''}</p>
+    <div class="cardacts"><button class="sm go" data-tm="${i}">Make it ours</button><button class="sm" data-ti="${i}">Use as idea</button></div></div></li>`).join('');
+  $('#trendStatus').className='status';$('#trendStatus').textContent=tr.at?'Found '+new Date(tr.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'. Search again for fresh trends.':''}
+$('#trendForm').onsubmit=async e=>{e.preventDefault();const b=B(),q=$('#trendQ').value.trim(),el=$('#trendStatus'),btn=$('#trendGo');if(!q){$('#trendQ').focus();return}
+  if(!mcp){el.className='status err';el.textContent='vidIQ is not available in this view. Open this page on claude.ai.';return}
+  btn.disabled=true;el.className='status';el.textContent='Searching TikTok with vidIQ…';
+  const demo=(b.client||'creators and their audience').replace(/[;\n]+/g,', ').slice(0,300);
+  try{const res=await mcp.callTool('vidIQ','vidiq_instagram_tiktok_outlier_search',{query:q.slice(0,500),audienceQuery:`Culture/Region: US; Global: true; Demographics: ${demo};`,platforms:['tiktok'],embeddingType:'hook',resultsPerPlatform:8,userGoal:'find trending TikTok hooks to inspire content for a client brand'},{cache:false});
+    const text=(res.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n')||(typeof res.payload==='string'?res.payload:JSON.stringify(res.payload||''));
+    const items=parseTrends(text);
+    if(!items.length){el.textContent='No standout TikToks for that topic in the last 30 days. Try a broader topic.';return}
+    b.trends={q,at:Date.now(),items};save();renderTrends();
+  }catch(err){canvaMsg(err,el,'vidIQ')}finally{btn.disabled=false}};
+$('#trends').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=B().trends.items[+(t.dataset.tm??t.dataset.ti)];
+  if(t.dataset.ti){$('#hookIdea').value=x.concept||x.hook;$('#hookIdea').focus();return}
+  $('#hookIdea').value=x.concept||x.hook;writeHooks(x)};
+
 /* ---------- render ---------- */
 const col=(b,i)=>b.colors[i%b.colors.length]||'#111';
 function frame(b,i,top,text,tag,extra=''){const c=col(b,i);return `<div class="frame" style="background:${esc(c)};color:${fg(c)}"><span class="tag">${esc(top)}</span><p class="disp ft">${esc(text)}</p><div class="bot"><span class="tag">${esc(tag)}</span>${extra}</div></div>`}
@@ -332,7 +382,7 @@ function renderWeek(){
   const st=parseYmd(b.week.start);
   $('#weekTitle').textContent='Week of '+st.toLocaleDateString(undefined,{month:'short',day:'numeric'});
   const posts=b.week.posts;
-  $('#week').innerHTML=DAYS.map((d,i)=>{const p=posts.find(x=>x.day===i);const dt=new Date(st);dt.setDate(st.getDate()+i);
+  $("#weekGrid").innerHTML=DAYS.map((d,i)=>{const p=posts.find(x=>x.day===i);const dt=new Date(st);dt.setDate(st.getDate()+i);
     const lbl=`<div class="day"><span>${d} ${dt.getDate()}</span></div>`;
     if(!p)return `<div>${lbl}<div class="frame" style="border:1.5px dashed var(--line);justify-content:center;align-items:center"><span class="note">Rest day</span></div></div>`;
     return `<div>${lbl}${frame(b,i,p.format+' · '+p.platform,p.hook,p.pillar,`<button class="chk ${p.approved?'yes':''}" data-ap="${i}" aria-label="Approve ${d}" aria-pressed="${!!p.approved}">✓</button>`)}
@@ -343,7 +393,7 @@ function renderWeek(){
 function renderHooks(){
   const b=B(),h=b.hooks||{items:[]};
   $('#hookIdea').value=h.idea||'';if(h.fmt)$('#hookFmt').value=h.fmt;
-  $('#hooks').innerHTML=h.items.length?h.items.map((x,i)=>`<div>${frame(b,i,x.type,x.hook,'')}<p class="meta">${esc(x.visual)}</p><div class="cardacts"><button class="sm" data-hc="${i}">Copy</button><button class="sm" data-hw="${i}">Add to week</button><button class="sm" data-hr="${i}">Repurpose</button></div></div>`).join(''):'<p class="note">Type an idea and press Write 6 hooks.</p>';
+  $("#hookGrid").innerHTML=h.items.length?h.items.map((x,i)=>`<div>${frame(b,i,x.type,x.hook,'')}<p class="meta">${esc(x.visual)}</p><div class="cardacts"><button class="sm" data-hc="${i}">Copy</button><button class="sm" data-hw="${i}">Add to week</button><button class="sm" data-hr="${i}">Repurpose</button></div></div>`).join(''):'<p class="note">Type an idea and press Write 6 hooks.</p>';
 }
 function renderRep(){
   const b=B(),r=b.rep;$('#repIdea').value=r?.idea||'';
@@ -366,7 +416,7 @@ function renderBrand(){
   $('#preview').innerHTML=b.colors.slice(0,3).map((c,i)=>frame(b,i,'Preview',(b.hooks?.items[i]?.hook)||b.name,b.voice)).join('');
 }
 function renderSel(){$('#brandSel').innerHTML=Object.values(S.brands).map(b=>`<option value="${esc(b.id)}"${b.id===S.current?' selected':''}>${esc(b.name)}</option>`).join('')}
-function renderAll(){renderSel();renderWeek();renderHooks();renderRep();renderBrand()}
+function renderAll(){renderSel();renderWeek();renderHooks();renderTrends();renderRep();renderBrand()}
 
 /* ---------- routing ---------- */
 function route(){const h=(location.hash||'#week').slice(1);const v=['week','hooks','repurpose','brand'].includes(h)?h:'week';
@@ -384,15 +434,18 @@ $('#planWeek').onclick=async e=>{
   if(v&&Array.isArray(v.posts)){b.week={start:monday(),posts:v.posts.slice(0,7).map((p,i)=>({day:Number.isInteger(p.day)?Math.max(0,Math.min(6,p.day)):i,format:String(p.format||''),platform:String(p.platform||''),pillar:String(p.pillar||''),hook:String(p.hook||''),approved:false}))};save();renderWeek()}
 };
 $('#copyWeek').onclick=e=>{const b=B();copy(b.week.posts.map(p=>`${DAYS[p.day]} | ${p.format} on ${p.platform} | ${p.pillar}\n${p.hook}${p.approved?' (approved)':''}`).join('\n\n'),e.currentTarget)};
-$('#week').onclick=e=>{const t=e.target.closest('button');if(!t)return;const b=B();
+$("#weekGrid").onclick=e=>{const t=e.target.closest('button');if(!t)return;const b=B();
   if(t.dataset.ap){const p=b.week.posts.find(x=>x.day===+t.dataset.ap);p.approved=!p.approved;save();renderWeek()}
   if(t.dataset.ed){const p=b.week.posts.find(x=>x.day===+t.dataset.ed);openDlg('Edit '+DAYS[p.day]+' hook','Hook',p.hook,v=>{p.hook=v;p.approved=false;save();renderWeek()})}
   if(t.dataset.rp){const p=b.week.posts.find(x=>x.day===+t.dataset.rp);$('#repIdea').value=p.hook;go('repurpose')}};
 
-$('#hookForm').onsubmit=async e=>{e.preventDefault();const b=B(),idea=$('#hookIdea').value.trim(),fmt=$('#hookFmt').value;if(!idea){$('#hookIdea').focus();return}
-  const v=await ask(`${ctx(b)}\n\nTASK: Write 6 scroll-stopping hooks for a ${fmt} about: "${idea}". One each of these types, in this order: Contrarian, Number, Curiosity, Pain point, POV, Result. Each hook under 10 words. For each, add a one-line visual for the first 2 seconds (what the viewer sees). If reference photos are attached, match the visuals to that person and setting.\nReturn JSON only: {"items":[{"type":"","hook":"","visual":""}]}`,$('#hookStatus'),$('#hookGo'),true);
-  if(v&&Array.isArray(v.items)){b.hooks={idea,fmt,items:v.items.slice(0,6).map(x=>({type:String(x.type||''),hook:String(x.hook||''),visual:String(x.visual||'')}))};save();renderHooks()}};
-$('#hooks').onclick=e=>{const t=e.target.closest('button');if(!t)return;const b=B(),h=b.hooks.items;
+async function writeHooks(trend){const b=B(),idea=$('#hookIdea').value.trim(),fmt=$('#hookFmt').value;if(!idea){$('#hookIdea').focus();return}
+  const tr=trend?`\n\nTRENDING REFERENCE (a TikTok that got ${trend.mult||'many'}x its creator's usual views). Borrow its structure and opening move, never its wording or brand:\nHook text: ${trend.hook}\nFirst 3 seconds: ${trend.visual}\nConcept: ${trend.concept}\nFormat: ${trend.template} (${trend.style})\nAdapt this to the brand above. In each visual line, say how it mirrors the trend.`:'';
+  if(trend)$('#hookStatus').scrollIntoView({behavior:'smooth',block:'center'});
+  const v=await ask(`${ctx(b)}${tr}\n\nTASK: Write 6 scroll-stopping hooks for a ${fmt} about: "${idea}". One each of these types, in this order: Contrarian, Number, Curiosity, Pain point, POV, Result. Each hook under 10 words. For each, add a one-line visual for the first 2 seconds (what the viewer sees). If reference photos are attached, match the visuals to that person and setting.\nReturn JSON only: {"items":[{"type":"","hook":"","visual":""}]}`,$('#hookStatus'),$('#hookGo'),true);
+  if(v&&Array.isArray(v.items)){b.hooks={idea,fmt,trend:trend?'@'+trend.handle:'',items:v.items.slice(0,6).map(x=>({type:String(x.type||''),hook:String(x.hook||''),visual:String(x.visual||'')}))};save();renderHooks()}}
+$('#hookForm').onsubmit=e=>{e.preventDefault();writeHooks(null)};
+$("#hookGrid").onclick=e=>{const t=e.target.closest('button');if(!t)return;const b=B(),h=b.hooks.items;
   if(t.dataset.hc)copy(h[+t.dataset.hc].hook,t);
   if(t.dataset.hw){const x=h[+t.dataset.hw];const used=new Set(b.week.posts.map(p=>p.day));let d=[0,1,2,3,4,5,6].find(i=>!used.has(i));
     if(d===undefined){d=b.week.posts.find(p=>!p.approved)?.day;if(d===undefined){$('#hookStatus').textContent='Every day is approved. Unapprove one first.';return}b.week.posts=b.week.posts.filter(p=>p.day!==d)}
