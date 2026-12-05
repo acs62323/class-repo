@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carolina's Business</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;700&family=Anton&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Serif+Display:ital@0;1&family=Bodoni+Moda:ital,wght@0,600;1,600&family=Montserrat:wght@500;700&family=Homemade+Apple&display=swap">
 <style>
 /* VOICE everyday work tool for a creator running client brands, in her own burgundy brand kit
    IDEA a production flatplan: every post drawn as its real 9:16 or 4:5 frame, in the client's own colours
@@ -104,41 +104,138 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .preview .frame{width:150px}
 dialog{border:0;border-radius:16px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#0008}
-@media(max-width:1000px){.strip,.hooks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.strip>div,.hooks>div{flex:0 0 170px;scroll-snap-align:start}.rep{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.bgrid{grid-template-columns:minmax(0,1fr)}nav{margin-left:0;width:100%}.strip>div,.hooks>div{flex-basis:150px}}
+/* step layout like the reference */
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px 18px;padding-block:12px}
+.brandline{display:flex;flex-direction:column;gap:4px}
+.logo em,h1 em{font-style:italic;font-weight:600}
+.client{font-size:13px}
+.client select{width:auto;min-height:36px;padding:4px 10px;font-size:14px}
+.steps{display:flex;gap:2px;padding:5px;border-radius:999px;background:var(--panel);margin:0;overflow-x:auto}
+.steps a{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;min-height:40px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.steps .n{width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px;font-weight:600}
+.steps a.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.cstat{justify-self:end;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);padding:6px 12px;border-radius:999px;background:var(--panel);white-space:nowrap}
+.cstat .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.cstat.working .dot{background:#d29a3a;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.script{font-family:Caveat,cursive;font-weight:700;font-size:24px;color:var(--red);letter-spacing:0;white-space:nowrap}
+h1 .script{margin-left:10px;vertical-align:middle}
+.navbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:32px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn.go{background:var(--red);border-color:var(--red);color:var(--onred)}
+.twocol{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.take{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--panel);display:grid;place-items:center;text-align:center;padding:0}
+.take video,.take img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.take .lbl{position:absolute;top:12px;left:12px;background:#000b;color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;z-index:1}
+.take .empty{padding:24px;color:var(--mut);font-size:15px}
+.upl{margin-top:12px;display:inline-flex;align-items:center;cursor:pointer}
+.bstack{display:grid;gap:26px}
+.blk h3{font:600 13px/1 var(--body);color:var(--mut);margin:0 0 10px}
+.blk h3 .script{font-size:20px;margin-left:6px}
+.swc{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--mut);font-weight:500}
+.fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fcard{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.fcard .aa{display:block;font-size:34px;line-height:1.1;margin-bottom:6px}
+.fcard select{font-size:14px;padding:6px 8px}
+.words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px}
+.words .full{grid-column:1/-1}
+.frame.ph{color:#fff;background-size:cover;background-position:center}
+.frame.ph .ft,.frame.ph .tag{text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.ft.t-serif{font-family:var(--fhead),Georgia,serif;font-weight:600}
+.ft.t-serif em{font-style:italic}
+.ft.t-caps{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:1.02;font-size:clamp(15px,1.5vw,20px)}
+.ft .t-scr{font-family:var(--facc),cursive;font-weight:700;font-size:1.35em;color:#f6c9c2}
+.frame:not(.ph) .ft .t-scr{color:inherit}
+.ft.t-box span{background:#fbf6f1;color:#3b0d13;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.55;font-family:var(--body);font-weight:600;font-size:.85em}
+.badge{position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;background:#fbf6f1;color:#3b0d13;font:600 12px/24px var(--body);text-align:center}
+.frame .badge+.tag{margin-left:30px}
+.tpill{display:inline-block;background:#fbf6f1;color:#3b0d13;border-radius:999px;padding:3px 8px;font:700 10px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-shadow:none}
+.hooks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.spread{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;margin:28px 0 8px;min-height:420px}
+.spread .links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.spread .sp{position:relative;z-index:1;display:grid;justify-items:center;gap:6px}
+.fan{position:relative;width:min(100%,280px);height:260px}
+.fan .mini{position:absolute;top:30px;width:150px;aspect-ratio:4/5;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(40,10,15,.18)}
+.fan .mini p{font-family:var(--fhead),Georgia,serif;font-weight:600;font-size:15px;line-height:1.15;margin:0}
+.fan .mini span{font-size:11px;opacity:.8}
+.reelbox{width:min(100%,230px)}
+.side{display:grid;gap:22px;justify-items:center}
+.storybox{width:130px}
+.mailmini{width:min(100%,230px);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:13px;line-height:1.4;box-shadow:0 6px 18px rgba(40,10,15,.12)}
+.mailmini b{display:block;font-size:14px;margin-bottom:4px}
+.cap{margin:0}
+.tagline{text-align:center;margin:4px 0 0}
+@media(max-width:900px){.bar{grid-template-columns:minmax(0,1fr) auto}.steps{grid-column:1/-1;grid-row:2;justify-self:start;max-width:100%}.spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.spread .reelwrap{grid-column:1/-1;grid-row:1}.spread .links{display:none}}
+@media(max-width:700px){.twocol{grid-template-columns:minmax(0,1fr)}.take{max-width:260px;margin:0 auto;width:100%}.hooks{grid-template-columns:repeat(2,minmax(0,1fr))}.words,.fonts{grid-template-columns:minmax(0,1fr)}h1 .script{display:block;margin:6px 0 0}}
+@media(max-width:1000px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.strip>div{flex:0 0 170px;scroll-snap-align:start}.rep{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bgrid{grid-template-columns:minmax(0,1fr)}.strip>div{flex-basis:150px}}
+@media(max-width:600px){header{position:static}.steps a{padding:6px 9px;gap:5px;font-size:14px}.steps .n{width:20px;height:20px}.cstat{padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <span class="disp logo"><svg class="bow" viewBox="0 0 40 28" width="30" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12C14 4 4 2 4 9s10 6 16 3"/><path d="M20 12c6-8 16-10 16-3s-10 6-16 3"/><path d="M19 13l-7 13M21 13l7 13"/></g><circle cx="20" cy="12.5" r="3" fill="currentColor"/></svg>Carolina&#39;s Business</span>
-  <div class="client">
-    <label for="brandSel" class="note" style="margin:0">Client</label>
-    <select id="brandSel" style="width:auto;min-height:44px"></select>
-    <button id="newBrand" class="sm">New client</button>
+  <div class="brandline">
+    <span class="disp logo"><svg class="bow" viewBox="0 0 40 28" width="30" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12C14 4 4 2 4 9s10 6 16 3"/><path d="M20 12c6-8 16-10 16-3s-10 6-16 3"/><path d="M19 13l-7 13M21 13l7 13"/></g><circle cx="20" cy="12.5" r="3" fill="currentColor"/></svg>Carolina&#39;s <em>Business</em></span>
+    <div class="client row" style="gap:6px"><label for="brandSel" class="note" style="margin:0">Client</label><select id="brandSel"></select><button id="newBrand" class="sm">New client</button></div>
   </div>
-  <nav id="tabs">
-    <a href="#week">Week</a><a href="#hooks">Hooks</a><a href="#repurpose">Every channel</a><a href="#brand">Brand</a>
+  <nav id="tabs" class="steps" aria-label="Steps">
+    <a href="#brand"><span class="n">1</span>Brand</a><a href="#hooks"><span class="n">2</span>Hooks</a><a href="#week"><span class="n">3</span>Week</a><a href="#repurpose"><span class="n">4</span>Everything</a>
   </nav>
+  <span class="cstat" id="cstat" role="status"><span class="dot"></span><span id="cstatT">Claude is ready</span></span>
 </div></header>
 
 <main class="wrap">
-<section class="view" id="v-week">
+<section class="view" id="v-brand">
   <div class="head">
-    <div><h1 id="weekTitle">Week of Dec 7</h1><p id="weekSub">Seven posts, one per day. Tap the circle to approve. Swap any post you don't like.</p></div>
-    <div class="row"><button id="planWeek" class="go">Plan my week</button><button id="copyWeek">Copy week</button></div>
+    <div><h1>Your brand <span class="script">set once, used everywhere</span></h1><p>Everything Claude reads before it writes for this client. The more you put here, the more it sounds like them.</p></div>
+    <div class="row"><button id="delBrand">Delete client</button></div>
   </div>
-  <div class="strip" id="weekGrid"></div>
-  <div class="prog"><span id="approvedTxt" class="note">0 of 7 approved</span><div class="track"><div class="fill" id="approvedBar" style="width:0"></div></div></div>
-  <p class="status" id="weekStatus"></p>
+  <div class="twocol">
+    <div><div class="take" id="takeB"></div><label class="btn sm upl" for="takeInB" tabindex="0" role="button">Add your take</label><input type="file" id="takeInB" accept="video/*,image/*" hidden><p class="note" style="margin-top:8px">A short raw clip or photo of you. Hooks get laid over frames from it.</p></div>
+    <form id="brandForm" class="bstack">
+      <div class="blk"><h3>Colours</h3><div class="sw" id="sw"></div><button type="button" class="sm" id="burg" style="margin-top:12px">Use burgundy palette</button></div>
+      <div class="blk"><h3>Fonts</h3><div class="fonts">
+        <div class="fcard"><span class="aa" id="aaH">Aa</span><label for="fHead">Headlines</label><select id="fHead"></select></div>
+        <div class="fcard"><span class="aa" id="aaB">Aa</span><label for="fBody">Body</label><select id="fBody"></select></div>
+        <div class="fcard"><span class="aa" id="aaA">Aa</span><label for="fAcc">Accent</label><select id="fAcc"></select></div>
+      </div></div>
+      <div class="blk"><h3>Image bank</h3><div class="photos" id="photos"></div><label class="btn sm upl" for="bPhotos" tabindex="0" role="button">Add photos</label><input type="file" id="bPhotos" accept="image/*" multiple hidden><p class="note" style="margin-top:8px">You, the product, your space. Up to 8, kept small. Posts use these as backgrounds.</p></div>
+      <div class="blk"><h3>Your words</h3><div class="words">
+        <div><label for="bName">Brand name</label><input id="bName"></div>
+        <div><label for="bVoice">Voice: 3 words</label><input id="bVoice" placeholder="warm, direct, playful"></div>
+        <div class="full"><label for="bClient">Ideal client</label><textarea id="bClient"></textarea></div>
+        <div><label for="bOffer">Offer and call to action</label><textarea id="bOffer"></textarea></div>
+        <div><label for="bPillars">Content pillars (comma separated)</label><textarea id="bPillars"></textarea></div>
+        <div><label for="bPlat">Platforms (comma separated)</label><input id="bPlat"></div>
+        <div class="full"><label for="bPosts">Best past posts or words you always use</label><textarea id="bPosts" style="min-height:110px"></textarea></div>
+      </div></div>
+      <div class="blk"><h3>Canva</h3><label for="bKit">Brand kit for this client</label><div class="row"><select id="bKit" style="flex:1 1 240px"><option value="">None: use the colours above</option></select><button type="button" class="sm" id="loadKits">Load my Canva kits</button></div><p class="note" id="kitNote" style="margin-top:6px">Carousels sent to Canva use this kit's fonts, colours and logo.</p></div>
+    </form>
+  </div>
+  <p class="status" id="brandStatus"></p>
+  <div class="navbtns"><a class="btn go" href="#hooks">Next: hooks</a></div>
 </section>
 
 <section class="view" id="v-hooks">
   <div class="head">
-    <div><h1>Six hooks</h1><p>One idea in, six ways to open it. Pick the one that stops the scroll.</p></div>
+    <div><h1>Six hooks <span class="script">one take</span></h1><p>One idea, six ways to open it, each laid over a frame from your take.</p></div>
+  </div>
+  <div class="twocol">
+    <div><div class="take" id="takeH"></div><label class="btn sm upl" for="takeInH" tabindex="0" role="button">Add your take</label><input type="file" id="takeInH" accept="video/*,image/*" hidden></div>
+    <div>
+      <form id="hookForm" class="row">
+        <div class="grow"><label for="hookIdea">Idea</label><input id="hookIdea" placeholder="What is the post about?"></div>
+        <div><label for="hookFmt">Format</label><select id="hookFmt"><option>Reel</option><option>Carousel</option><option>Story</option><option>Talking-head UGC</option></select></div>
+        <div style="align-self:end"><button class="go" id="hookGo">Write 6 hooks</button></div>
+      </form>
+      <p class="status" id="hookStatus"></p>
+      <div class="hooks" id="hookGrid" style="margin-top:14px"></div>
+    </div>
   </div>
   <div class="trend">
-    <h2>Trending on TikTok</h2>
+    <h2 style="margin-top:40px">Find what&#39;s trending <span class="script">ideas for your next take</span></h2>
     <div class="ttbox">
       <label for="ttText">From TrendTok</label>
       <textarea id="ttText" placeholder="Paste trending sounds, hashtags or videos you copied from the TrendTok app. Messy is fine."></textarea>
@@ -170,24 +267,36 @@ dialog::backdrop{background:#0008}
     <p class="status" id="soundStatus"></p>
     <ul class="tlist" id="sounds"></ul>
   </div>
-  <form id="hookForm" class="row">
-    <div class="grow"><label for="hookIdea">Idea</label><input id="hookIdea" placeholder="What is the post about?"></div>
-    <div><label for="hookFmt">Format</label><select id="hookFmt"><option>Reel</option><option>Carousel</option><option>Story</option><option>Talking-head UGC</option></select></div>
-    <div style="align-self:end"><button class="go" id="hookGo">Write 6 hooks</button></div>
-  </form>
-  <p class="status" id="hookStatus"></p>
-  <div class="hooks" id="hookGrid" style="margin-top:14px"></div>
+  <div class="navbtns"><a class="btn" href="#brand">Back</a><a class="btn go" href="#week">Next: week</a></div>
+</section>
+
+<section class="view" id="v-week">
+  <div class="head">
+    <div><h1>Week of <em id="weekDate">Dec 7</em> <span class="script">planned in one sitting</span></h1><p id="weekSub">Seven posts, one per day. Tap the circle to approve. Swap any post you don't like.</p></div>
+    <div class="row"><button id="planWeek" class="go">Plan my week</button><button id="copyWeek">Copy week</button></div>
+  </div>
+  <div class="strip" id="weekGrid"></div>
+  <div class="prog"><span id="approvedTxt" class="note">0 of 7 approved</span><div class="track"><div class="fill" id="approvedBar" style="width:0"></div></div></div>
+  <p class="status" id="weekStatus"></p>
+  <div class="navbtns"><a class="btn" href="#hooks">Back</a><a class="btn go" href="#repurpose">Next: everything</a></div>
 </section>
 
 <section class="view" id="v-repurpose">
   <div class="head">
-    <div><h1>One idea, every channel</h1><p>A carousel, a reel script, stories and an email from one idea, all in the client's voice.</p></div>
+    <div><h1>One idea, <em>every channel</em></h1><p>The reel first. The carousel, story and email come from it, all in your voice.</p></div>
   </div>
   <form id="repForm" class="row">
     <div class="grow"><label for="repIdea">Idea or hook</label><input id="repIdea"></div>
     <div style="align-self:end"><button class="go" id="repGo">Make every format</button></div>
   </form>
   <p class="status" id="repStatus"></p>
+  <div class="spread" id="spread">
+    <svg class="links" id="links" aria-hidden="true"></svg>
+    <div class="sp fanwrap"><div class="fan" id="fan"></div><p class="script cap" id="fanCap">the carousel</p></div>
+    <div class="sp reelwrap"><div class="reelbox" id="reelF"></div><p class="script cap">the reel</p></div>
+    <div class="sp side"><div class="sp"><div class="storybox" id="storyF"></div><p class="script cap">the story</p></div><div class="sp" style="width:100%"><div class="mailmini" id="mailMini"></div><p class="script cap">the email</p></div></div>
+  </div>
+  <p class="script tagline">the reel first, the rest comes from it</p>
   <div class="rep">
     <div>
       <div class="box"><h2>Carousel <span class="row"><button class="sm" data-copy="carousel">Copy</button><button class="sm go" id="toCanva">Send to Canva</button></span></h2>
@@ -200,27 +309,7 @@ dialog::backdrop{background:#0008}
       <div class="box" style="margin-top:28px"><h2>Email <button class="sm" data-copy="email">Copy</button></h2><div class="mail" id="mail"></div></div>
     </div>
   </div>
-</section>
-
-<section class="view" id="v-brand">
-  <div class="head">
-    <div><h1>Brand brain</h1><p>Everything Claude reads before it writes for this client. The more you put here, the more it sounds like them.</p></div>
-    <div class="row"><button id="delBrand">Delete client</button></div>
-  </div>
-  <form id="brandForm" class="bgrid">
-    <div><label for="bName">Brand name</label><input id="bName"></div>
-    <div><label for="bVoice">Voice: 3 words</label><input id="bVoice" placeholder="warm, direct, playful"></div>
-    <div class="full"><label for="bClient">Ideal client</label><textarea id="bClient"></textarea></div>
-    <div><label for="bOffer">Offer and call to action</label><textarea id="bOffer"></textarea></div>
-    <div><label for="bPillars">Content pillars (comma separated)</label><textarea id="bPillars"></textarea></div>
-    <div><label>Colours</label><div class="sw" id="sw"></div><button type="button" class="sm" id="burg" style="margin-top:10px">Use burgundy palette</button></div>
-    <div><label for="bPlat">Platforms (comma separated)</label><input id="bPlat"></div>
-    <div class="full"><label for="bKit">Canva brand kit for this client</label><div class="row"><select id="bKit" style="flex:1 1 240px"><option value="">None: use the colours above</option></select><button type="button" class="sm" id="loadKits">Load my Canva kits</button></div><p class="note" id="kitNote" style="margin-top:6px">Carousels sent to Canva use this kit's fonts, colours and logo.</p></div>
-    <div class="full"><label for="bPosts">Best past posts or words they always use</label><textarea id="bPosts" style="min-height:120px"></textarea></div>
-    <div class="full"><label for="bPhotos">Reference photos (creator, product, vibe)</label><input type="file" id="bPhotos" accept="image/*" multiple><p class="note" style="margin-top:6px">Kept small, up to 8. Claude sees them when it writes hooks if this view allows images.</p><div class="photos" id="photos" style="margin-top:10px"></div></div>
-    <div class="full"><label>Preview</label><div class="preview" id="preview"></div></div>
-  </form>
-  <p class="status" id="brandStatus"></p>
+  <div class="navbtns"><a class="btn" href="#week">Back</a></div>
 </section>
 <p class="note" style="padding-bottom:32px" id="saveNote">The Glow Lab client is sample content. Edit it or add your own client.</p>
 </main>
@@ -234,6 +323,12 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Math.random().toString(36).slice(2,10);
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const BURG=['#471016','#6c2126','#3b2615','#d6a39d','#f4ece4'];
+const HSTYLES=['Serif + italic','Bold caps','Script accent','Boxed caption','Serif + italic','Bold caps'];
+const FONTS={head:['Playfair Display','Cormorant Garamond','DM Serif Display','Bodoni Moda','Anton','Montserrat','Jost'],body:['Jost','Montserrat','Cormorant Garamond','Playfair Display'],acc:['Caveat','Homemade Apple','Playfair Display','Anton']};
+const CNAMES={'#471016':'Burgundy','#6c2126':'Wine','#a56b67':'Rosewood','#d6a39d':'Blush','#b49f8e':'Taupe','#3b2615':'Espresso','#f4ece4':'Ivory'};
+const fontsOf=b=>{const f=b.fonts||{};return{head:FONTS.head.includes(f.head)?f.head:'Playfair Display',body:FONTS.body.includes(f.body)?f.body:'Jost',acc:FONTS.acc.includes(f.acc)?f.acc:'Caveat'}};
+const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+let busyN=0;const busy=(on,label)=>{busyN=Math.max(0,busyN+(on?1:-1));const el=document.getElementById('cstat');if(!el)return;el.classList.toggle('working',busyN>0);document.getElementById('cstatT').textContent=busyN>0?(label||'Claude is working…'):'Claude is ready'};
 const ARC=['Problem','Cost','Shift','System','Proof','Decision','CTA'];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const monday=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
@@ -271,7 +366,7 @@ const mkCarolina=()=>({id:CAROLINA,name:"Carolina's UGC",voice:'',client:'',offe
 function seed(){if(!Array.isArray(S.seeded))S.seeded=[];if(S.seeded.includes(CAROLINA))return false;S.seeded.push(CAROLINA);
   if(!S.brands[CAROLINA]){S.brands={[CAROLINA]:mkCarolina(),...S.brands};S.current=CAROLINA}return true}
 seed();
-let photos={};
+let photos={},takes={};const takeVid={};
 const B=()=>S.brands[S.current];
 
 /* ---------- storage ---------- */
@@ -279,19 +374,24 @@ let db=null,base=null;
 const LS='ct-state-v1';
 try{const raw=localStorage.getItem(LS);if(raw){const v=JSON.parse(raw);if(v&&v.brands&&v.brands[v.current]){S=v;seed()}}}catch(e){}
 try{const raw=localStorage.getItem(LS+'-photos');if(raw)photos=JSON.parse(raw)||{}}catch(e){}
-const busy={},again={},timers={};
+try{const raw=localStorage.getItem(LS+'-takes');if(raw)takes=JSON.parse(raw)||{}}catch(e){}
+const inflight={},again={},timers={};
 async function write(key,data){
   if(!db)return;
-  if(busy[key]){again[key]=data;return}
-  busy[key]=true;
+  if(inflight[key]){again[key]=data;return}
+  inflight[key]=true;
   try{await db.collection(base).doc(key).set(data)}catch(e){$('#saveNote').textContent=e&&e.code==='quota_exceeded'?'Storage is full. Remove some photos.':'Could not save to your account. Changes stay in this browser.'}
-  busy[key]=false;
+  inflight[key]=false;
   if(again[key]){const d=again[key];again[key]=null;write(key,d)}
 }
-function save(id=S.current){
+function save(id=S.current){try{renderSteps()}catch(e){}
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
   clearTimeout(timers[id]);
   timers[id]=setTimeout(()=>{if(S.brands[id])write('b-'+id,S.brands[id]);write('index',{current:S.current,ids:Object.keys(S.brands),seeded:S.seeded||[]})},700);
+}
+function saveTakes(id=S.current){
+  try{localStorage.setItem(LS+'-takes',JSON.stringify(takes))}catch(e){}
+  write('t-'+id,{list:takes[id]||[]});
 }
 function savePhotos(id=S.current){
   try{localStorage.setItem(LS+'-photos',JSON.stringify(photos))}catch(e){}
@@ -306,10 +406,11 @@ function savePhotos(id=S.current){
     const t=setTimeout(()=>{$('#saveNote').textContent='Your saved clients can\'t be reached yet. Showing this browser\'s copy.'},10000);
     const idx=await db.collection(base).doc('index').get();
     clearTimeout(t);
-    if(!idx.exists){Object.keys(S.brands).forEach(id=>save(id));Object.keys(photos).forEach(k=>savePhotos(k));return}
+    if(!idx.exists){Object.keys(S.brands).forEach(id=>save(id));Object.keys(photos).forEach(k=>savePhotos(k));Object.keys(takes).forEach(k=>saveTakes(k));return}
     const v=idx.data();const brands={};
     for(const id of v.ids||[]){const d=await db.collection(base).doc('b-'+id).get();if(d.exists)brands[id]=structuredClone(d.data())
-      const p=await db.collection(base).doc('p-'+id).get();if(p.exists)photos[id]=[...(p.data().list||[])]}
+      const p=await db.collection(base).doc('p-'+id).get();if(p.exists)photos[id]=[...(p.data().list||[])]
+      const tk=await db.collection(base).doc('t-'+id).get();if(tk.exists)takes[id]=[...(tk.data().list||[])]}
     if(Object.keys(brands).length){S={current:brands[v.current]?v.current:Object.keys(brands)[0],brands,seeded:Array.isArray(v.seeded)?[...v.seeded]:[]};if(seed())save(CAROLINA);renderAll()}
   }catch(e){db=null}
 })();
@@ -321,7 +422,7 @@ let sample$=null;
 function ctx(b){return `BRAND: ${b.name}\nVOICE (3 words): ${b.voice}\nIDEAL CLIENT: ${b.client}\nOFFER & CTA: ${b.offer}\nCONTENT PILLARS: ${b.pillars}\nPLATFORMS: ${b.platforms}\nEXAMPLES OF THEIR WRITING:\n${b.posts}\n\nRULES: Write at a 6th grade reading level. One idea per line. Short, punchy, specific. No emojis, no hashtags in hooks. Sound like the brand voice, never like a generic marketer.`}
 async function ask(prompt,statusEl,btn,useImages){
   if(!sample$){statusEl.className='status err';statusEl.textContent='Claude is not available in this view. Open the page on claude.ai to generate.';return null}
-  btn.disabled=true;statusEl.className='status';statusEl.textContent='Claude is writing…';
+  btn.disabled=true;statusEl.className='status';statusEl.textContent='Claude is writing…';busy(true);
   try{
     const opts={modelTier:'default'};
     if(useImages&&(photos[S.current]||[]).length){try{const lim=await sample$.limits();if(lim&&lim.images)opts.images=await Promise.all(photos[S.current].slice(0,4).map(u=>fetch(u).then(r=>r.blob())))}catch(e){}}
@@ -331,7 +432,7 @@ async function ask(prompt,statusEl,btn,useImages){
     statusEl.className='status err';
     statusEl.textContent=e&&e.code==='rate_limited'?'Too many requests. Wait a minute and try again.':e&&e.code==='not_granted'?'Claude access was not allowed for this page.':'Claude could not finish. Try again.';
     return null;
-  }finally{btn.disabled=false}
+  }finally{btn.disabled=false;busy(false)}
 }
 
 /* ---------- Canva ---------- */
@@ -355,8 +456,8 @@ function renderCanva(){const r=B().rep,el=$('#canvaStatus');el.className='status
 $('#toCanva').onclick=async e=>{const b=B(),r=b.rep,el=$('#canvaStatus'),btn=e.currentTarget;
   if(!r||!r.carousel){el.textContent='Make a carousel first.';return}
   if(!mcp){el.className='status err';el.textContent='Canva is not available in this view. Open this page on claude.ai.';return}
-  btn.disabled=true;el.className='status';el.textContent='Sending to Canva…';
-  const brief=`A ${r.carousel.length}-slide Instagram carousel for ${b.name}. Voice: ${b.voice}. ${b.canvaKit?'Use the brand kit.':'Brand colours: '+b.colors.join(', ')+'.'} One idea per slide, big bold headline, one short body line, lots of white space, screenshot-worthy. Use this exact wording, one slide each:\n`+r.carousel.map((s,i)=>`Slide ${i+1} (${s.stage}): "${s.head}" / "${s.body}"`).join('\n');
+  btn.disabled=true;el.className='status';el.textContent='Sending to Canva…';busy(true,'Canva is designing…');
+  const brief=`A ${r.carousel.length}-slide Instagram carousel for ${b.name}. Voice: ${b.voice}. ${b.canvaKit?'Use the brand kit.':'Brand colours: '+b.colors.join(', ')+'. Fonts: '+fontsOf(b).head+' for headlines, '+fontsOf(b).body+' for body.'} One idea per slide, big bold headline, one short body line, lots of white space, screenshot-worthy. Use this exact wording, one slide each:\n`+r.carousel.map((s,i)=>`Slide ${i+1} (${s.stage}): "${s.head}" / "${s.body}"`).join('\n');
   const input={brief,format:'Instagram Post (Portrait)',user_intent:intent};if(b.canvaKit)input.brand_kit_id=b.canvaKit;
   try{
     let p=(await mcp.callTool('Canva','create-design',input)).payload||{};
@@ -369,7 +470,7 @@ $('#toCanva').onclick=async e=>{const b=B(),r=b.rep,el=$('#canvaStatus'),btn=e.c
       tok=p.continuation_token||tok;url=findUrl(p)}
     if(!url){el.className='status err';el.textContent='Canva is still working. Check your Canva home for the new design in a few minutes.';return}
     r.canva={url,at:Date.now()};save();renderCanva();
-  }catch(err){canvaMsg(err,el)}finally{btn.disabled=false}};
+  }catch(err){canvaMsg(err,el)}finally{btn.disabled=false;busy(false)}};
 $('#loadKits').onclick=async()=>{const note=$('#kitNote');if(!mcp)return;note.className='note';note.textContent='Loading your Canva brand kits…';
   try{const p=(await mcp.callTool('Canva','list-brand-kits',{user_intent:'Pick a Canva brand kit for a client in my content dashboard'})).payload||{};
     const items=Array.isArray(p.items)?p.items:[];const b=B();
@@ -399,14 +500,14 @@ function renderTrends(){const b=B(),tr=b.trends;$('#trendQ').value=tr?.q||(b.pil
   $('#trendStatus').className='status';$('#trendStatus').textContent=tr.at?'Updated '+new Date(tr.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'.':''}
 $('#trendForm').onsubmit=async e=>{e.preventDefault();const b=B(),q=$('#trendQ').value.trim(),el=$('#trendStatus'),btn=$('#trendGo');if(!q){$('#trendQ').focus();return}
   if(!mcp){el.className='status err';el.textContent='vidIQ is not available in this view. Open this page on claude.ai.';return}
-  btn.disabled=true;el.className='status';el.textContent='Searching TikTok with vidIQ…';
+  btn.disabled=true;el.className='status';el.textContent='Searching TikTok with vidIQ…';busy(true,'Searching vidIQ…');
   const demo=(b.client||'creators and their audience').replace(/[;\n]+/g,', ').slice(0,300);
   try{const res=await mcp.callTool('vidIQ','vidiq_instagram_tiktok_outlier_search',{query:q.slice(0,500),audienceQuery:`Culture/Region: US; Global: true; Demographics: ${demo};`,platforms:['tiktok'],embeddingType:'hook',resultsPerPlatform:8,userGoal:'find trending TikTok hooks to inspire content for a client brand'},{cache:false});
     const text=(res.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n')||(typeof res.payload==='string'?res.payload:JSON.stringify(res.payload||''));
     const items=parseTrends(text);
     if(!items.length){el.textContent='No standout TikToks for that topic in the last 30 days. Try a broader topic.';return}
     b.trends={q,at:Date.now(),items:items.map(x=>({...x,source:'vidIQ'})).concat((b.trends?.items||[]).filter(x=>x.source==='TrendTok'))};save();renderTrends();
-  }catch(err){canvaMsg(err,el,'vidIQ')}finally{btn.disabled=false}};
+  }catch(err){canvaMsg(err,el,'vidIQ')}finally{btn.disabled=false;busy(false)}};
 $('#trends').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x=B().trends.items[+(t.dataset.tm??t.dataset.ti)];
   if(t.dataset.ti){$('#hookIdea').value=x.concept||x.hook;$('#hookIdea').focus();return}
   $('#hookIdea').value=x.concept||x.hook;writeHooks(x)};
@@ -431,14 +532,14 @@ function renderSounds(){const b=B(),sd=b.sounds;$('#soundQ').value=sd?.q||$('#tr
 $('#soundForm').onsubmit=async e=>{e.preventDefault();const b=B(),q=$('#soundQ').value.trim(),sort=$('#soundSort').value,el=$('#soundStatus'),btn=$('#soundGo');
   if(sort==='relevance'&&!q){$('#soundQ').focus();return}
   if(!mcp){el.className='status err';el.textContent='vidIQ is not available in this view. Open this page on claude.ai.';return}
-  btn.disabled=true;el.className='status';el.textContent='Finding trending sounds with vidIQ…';
+  btn.disabled=true;el.className='status';el.textContent='Finding trending sounds with vidIQ…';busy(true,'Searching vidIQ…');
   const input={limit:10,sort,userGoal:'find trending TikTok sounds to pair with hooks for a client brand'};if(sort==='relevance')input.query=q.slice(0,200);
   try{const res=await mcp.callTool('vidIQ','vidiq_tiktok_trending_sound_search',input,{cache:false});
     const text=(res.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n')||(typeof res.payload==='string'?res.payload:'');
     const items=parseSounds(text);
     if(!items.length){el.textContent=sort==='relevance'?'No sounds clearly fit that niche right now. Try Rising fastest.':'No sounds came back. Try again later.';return}
     b.sounds={q,sort,at:Date.now(),items:items.map(x=>({...x,source:'vidIQ'})).concat((b.sounds?.items||[]).filter(x=>x.source==='TrendTok'))};save();renderSounds();
-  }catch(err){canvaMsg(err,el,'vidIQ')}finally{btn.disabled=false}};
+  }catch(err){canvaMsg(err,el,'vidIQ')}finally{btn.disabled=false;busy(false)}};
 $('#sounds').onclick=e=>{const t=e.target.closest('[data-su]');if(!t)return;const b=B(),x=b.sounds.items[+t.dataset.su];
   if(!b.rep)b.rep={idea:''};b.rep.sound={name:x.name,artist:x.artist||'',url:x.url||''};save();renderSounds();renderRep();
   $('#soundStatus').textContent=`"${x.name}" is now the sound for this client's reel script.`};
@@ -452,7 +553,7 @@ $('#ttGo').onclick=async e=>{const b=B(),text=$('#ttText').value.trim(),files=[.
     if(ok)imgs=files}
   const prompt=`${ctx(b)}\n\nTASK: The user copied trending TikTok data from the TrendTok app${imgs.length?' (text and/or the attached screenshots)':''}. Extract every trend into two lists. Keep names, numbers and hashtags exactly as shown; never invent numbers. If a field isn't shown, use "".\n- ideas: trending videos, formats, hashtags or topics.\n- sounds: trending songs or sounds.\nFor each, add "fit": one short line on how well it fits THIS brand and its ideal client (start with Great fit, Okay fit or Weak fit). For ideas, also add "hook": a hook under 10 words this brand could use with the trend.\nORDER each list best fit first.\nReturn JSON only: {"ideas":[{"title":"","hashtag":"","stat":"","concept":"","hook":"","fit":""}],"sounds":[{"name":"","artist":"","stat":"","fit":""}]}\n\nPASTED TEXT:\n${text.slice(0,12000)||'(see screenshots)'}`;
   if(!sample$){el.className='status err';el.textContent='Claude is not available in this view. Open the page on claude.ai.';return}
-  btn.disabled=true;el.className='status';el.textContent='Claude is reading your TrendTok trends…';
+  btn.disabled=true;el.className='status';el.textContent='Claude is reading your TrendTok trends…';busy(true);
   try{const opts={modelTier:'default'};if(imgs.length)opts.images=imgs;
     const v=await sample$.json(prompt,opts);const S2=x=>String(x??'').slice(0,300);
     const ideas=(Array.isArray(v?.ideas)?v.ideas:[]).slice(0,20).map(x=>({source:'TrendTok',title:S2(x.title),hashtag:S2(x.hashtag),stat:S2(x.stat).slice(0,14),concept:S2(x.concept),hook:S2(x.hook),fit:S2(x.fit)}));
@@ -463,21 +564,36 @@ $('#ttGo').onclick=async e=>{const b=B(),text=$('#ttText').value.trim(),files=[.
     save();renderTrends();renderSounds();$('#ttText').value='';$('#ttShots').value='';
     el.textContent=`Added ${ideas.length} idea${ideas.length===1?'':'s'} and ${sounds.length} sound${sounds.length===1?'':'s'} from TrendTok. They replace your last TrendTok batch.`;
   }catch(err){el.className='status err';el.textContent=err&&err.code==='rate_limited'?'Too many requests. Wait a minute and try again.':err&&err.code==='not_granted'?'Claude access was not allowed for this page.':'Claude could not read that. Try again.'}
-  finally{btn.disabled=false}};
+  finally{btn.disabled=false;busy(false)}};
 
 /* ---------- render ---------- */
 const col=(b,i)=>b.colors[i%b.colors.length]||'#111';
-function frame(b,i,top,text,tag,extra=''){const c=col(b,i);return `<div class="frame" style="background:${esc(c)};color:${fg(c)}"><span class="tag">${esc(top)}</span><p class="disp ft">${esc(text)}</p><div class="bot"><span class="tag">${esc(tag)}</span>${extra}</div></div>`}
+const pool=(b,first)=>{const t=(takes[b.id]||[]).filter(okImg),p=(photos[b.id]||[]).filter(okImg);return first==='take'?t.concat(p):p.concat(t)};
+const fvars=b=>{const f=fontsOf(b);return `--fhead:'${f.head}';--facc:'${f.acc}';`};
+function txt(text,style){const w=String(text||'').trim().split(/\s+/).filter(Boolean);
+  if(style==='Bold caps')return `<p class="ft t-caps">${esc(text)}</p>`;
+  if(style==='Boxed caption')return `<p class="ft t-box"><span>${esc(text)}</span></p>`;
+  if(w.length<2)return `<p class="ft t-serif">${esc(text)}</p>`;
+  if(style==='Script accent')return `<p class="ft t-serif">${esc(w.slice(0,-1).join(' '))} <span class="t-scr">${esc(w[w.length-1])}</span></p>`;
+  const k=w.length>3?2:1;return `<p class="ft t-serif">${esc(w.slice(0,-k).join(' '))} <em>${esc(w.slice(-k).join(' '))}</em></p>`}
+function frame(b,i,top,text,tag,extra='',o={}){const P=o.pool||pool(b);const img=P.length?P[i%P.length]:'';const c=col(b,i);
+  const bg=img?`background-image:linear-gradient(180deg,rgba(20,4,8,.35),rgba(20,4,8,0) 32%,rgba(20,4,8,0) 52%,rgba(20,4,8,.62)),url(${img})`:`background:${esc(c)};color:${fg(c)}`;
+  return `<div class="frame${img?' ph':''}" style="${fvars(b)}${bg}">${o.badge?`<span class="badge">${o.badge}</span>`:''}<span class="tag">${o.pill?`<span class="tpill">${esc(o.pill)}</span> `:''}${esc(top)}</span>${txt(text,o.style||'Serif + italic')}<div class="bot"><span class="tag">${esc(tag)}</span>${extra}</div></div>`}
+function renderTake(el){const b=B(),v=takeVid[b.id],t=(takes[b.id]||[]).filter(okImg),ph=(photos[b.id]||[]).filter(okImg);
+  const dur=b.takeDur?` · 0:${String(Math.round(b.takeDur)).padStart(2,'0')}`:'';
+  if(v)el.innerHTML=`<span class="lbl">Your take${esc(dur)}</span><video src="${esc(v)}" muted loop playsinline autoplay controls></video>`;
+  else if(t.length||ph.length)el.innerHTML=`<span class="lbl">Your take${t.length&&dur?esc(dur):''}</span><img alt="Your take" src="${t[0]||ph[0]}">`;
+  else el.innerHTML='<p class="empty">Add your take: a short raw clip of you talking to camera, or a photo.</p>'}
 
 function renderWeek(){
   const b=B();if(!b.week)b.week={start:monday(),posts:[]};
   const st=parseYmd(b.week.start);
-  $('#weekTitle').textContent='Week of '+st.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  $('#weekDate').textContent=st.toLocaleDateString(undefined,{month:'short',day:'numeric'});
   const posts=b.week.posts;
   $("#weekGrid").innerHTML=DAYS.map((d,i)=>{const p=posts.find(x=>x.day===i);const dt=new Date(st);dt.setDate(st.getDate()+i);
-    const lbl=`<div class="day"><span>${d} ${dt.getDate()}</span></div>`;
+    const lbl=`<div class="day"><span>${d}</span><span class="note">${esc(dt.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></div>`;
     if(!p)return `<div>${lbl}<div class="frame" style="border:1.5px dashed var(--line);justify-content:center;align-items:center"><span class="note">Rest day</span></div></div>`;
-    return `<div>${lbl}${frame(b,i,p.format+' · '+p.platform,p.hook,p.pillar,`<button class="chk ${p.approved?'yes':''}" data-ap="${i}" aria-label="Approve ${d}" aria-pressed="${!!p.approved}">✓</button>`)}
+    return `<div>${lbl}${frame(b,i,p.platform,p.hook,p.pillar,`<button class="chk ${p.approved?'yes':''}" data-ap="${i}" aria-label="Approve ${d}" aria-pressed="${!!p.approved}">✓</button>`,{pill:p.format,style:HSTYLES[i%HSTYLES.length]})}
       <div class="cardacts"><button class="sm" data-ed="${i}">Edit</button><button class="sm" data-rp="${i}">Repurpose</button></div></div>`}).join('');
   const n=posts.filter(p=>p.approved).length;
   $('#approvedTxt').textContent=`${n} of ${posts.length} approved`;$('#approvedBar').style.width=(posts.length?n/posts.length*100:0)+'%';
@@ -485,36 +601,55 @@ function renderWeek(){
 function renderHooks(){
   const b=B(),h=b.hooks||{items:[]};
   $('#hookIdea').value=h.idea||'';if(h.fmt)$('#hookFmt').value=h.fmt;
-  $("#hookGrid").innerHTML=h.items.length?h.items.map((x,i)=>`<div>${frame(b,i,x.type,x.hook,'')}<p class="meta">${esc(x.visual)}</p><div class="cardacts"><button class="sm" data-hc="${i}">Copy</button><button class="sm" data-hw="${i}">Add to week</button><button class="sm" data-hr="${i}">Repurpose</button></div></div>`).join(''):'<p class="note">Type an idea and press Write 6 hooks.</p>';
+  const tp=pool(b,'take');renderTake($('#takeH'));
+  $("#hookGrid").innerHTML=h.items.length?h.items.map((x,i)=>`<div>${frame(b,i,'',x.hook,'','',{badge:i+1,style:HSTYLES[i%6],pool:tp})}<p class="meta"><b>${esc(HSTYLES[i%6])}</b> · ${esc(x.type)}</p><p class="meta">${esc(x.visual)}</p><div class="cardacts"><button class="sm" data-hc="${i}">Copy</button><button class="sm" data-hw="${i}">Add to week</button><button class="sm" data-hr="${i}">Repurpose</button></div></div>`).join(''):'<p class="note">Type an idea and press Write 6 hooks.</p>';
 }
 function renderRep(){
   const b=B(),r=b.rep;$('#repIdea').value=r?.idea||'';
+  renderSpread();
   if(!r||!r.carousel){$('#car').innerHTML='<p class="note">Type an idea and press Make every format.</p>';$('#canvaStatus').textContent='';$('#shots').innerHTML='';$('#stories').innerHTML='';$('#mail').textContent='';$('#reelHook').textContent='';$('#reelCap').textContent='';$('#carCount').textContent='';return}
   $('#car').innerHTML=r.carousel.map((s,i)=>{const c=col(b,i);return `<div class="slide" style="background:${esc(c)};color:${fg(c)}"><span class="stg">${i+1}/${r.carousel.length} · ${esc(s.stage)}</span><div><p class="disp">${esc(s.head)}</p><p class="bd" style="margin-top:10px">${esc(s.body)}</p></div><span class="stg">${esc(b.name)}</span></div>`}).join('');
   $('#carCount').textContent=r.carousel.length+' slides';
   $('#reelHook').textContent=r.reel.hook;
   $('#shots').innerHTML=r.reel.shots.map(s=>`<li><span class="t">${esc(s.t)}</span><div><b>${esc(s.onscreen)}</b><div class="meta">${esc(s.shot)}</div></div></li>`).join('');
   $('#reelCap').textContent='Caption: '+r.reel.caption+(r.sound?`\nSound: ${r.sound.name}${r.sound.artist?' by '+r.sound.artist:''}`:'');$('#reelCap').style.whiteSpace='pre-line';
-  $('#stories').innerHTML=r.stories.map((s,i)=>frame(b,i+2,'Frame '+(i+1),s.text,s.sticker)).join('');
+  $('#stories').innerHTML=r.stories.map((s,i)=>frame(b,i+2,'Frame '+(i+1),s.text,s.sticker,'',{style:'Boxed caption'})).join('');
   renderCanva();
   $('#mail').innerHTML=`<b>Subject: ${esc(r.email.subject)}</b><span class="note">${esc(r.email.preview)}</span>\n\n${esc(r.email.body)}`;
 }
+function renderSpread(){const b=B(),r=b.rep,ok=r&&r.carousel;const sp=$('#spread');sp.style.display=ok?'':'none';$('.tagline').style.display=ok?'':'none';if(!ok)return;
+  const sl=r.carousel.slice(0,3);
+  $('#fan').innerHTML=sl.map((x,i)=>{const c=col(b,i);const rot=[-14,-4,7][i],left=[0,55,110][i];return `<div class="mini" style="${fvars(b)}left:${left}px;transform:rotate(${rot}deg);background:${esc(c)};color:${fg(c)}"><span>${i+1}/${r.carousel.length}</span><p>${esc(x.head)}</p><span>${esc(b.name)}</span></div>`}).join('');
+  $('#fanCap').textContent=`the carousel, ${r.carousel.length} slides`;
+  $('#reelF').innerHTML=frame(b,0,'',r.reel.hook,r.sound?'♪ '+r.sound.name:'','',{pill:'Reel',style:'Serif + italic',pool:pool(b,'take')});
+  $('#storyF').innerHTML=r.stories[0]?frame(b,1,'',r.stories[0].text,r.stories[0].sticker,'',{pill:'Story',style:'Boxed caption'}):'';
+  $('#mailMini').innerHTML=`<b>${esc(r.email.subject)}</b><span class="note">${esc(r.email.preview)}</span>`;
+  requestAnimationFrame(drawLinks)}
+function drawLinks(){const sp=$('#spread'),svg=$('#links');if(!sp||sp.style.display==='none'||getComputedStyle(svg).display==='none')return;
+  const R=sp.getBoundingClientRect();const box=el=>{const q=el.getBoundingClientRect();return{l:q.left-R.left,r:q.right-R.left,y:q.top-R.top+q.height/2}};
+  const reel=box($('#reelF')),fan=box($('#fan')),st=box($('#storyF')),ml=box($('#mailMini'));
+  const line=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} C ${(x1+x2)/2} ${y1}, ${(x1+x2)/2} ${y2}, ${x2} ${y2}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"/>`;
+  svg.innerHTML=line(fan.r-20,fan.y,reel.l,reel.y)+line(reel.r,reel.y,st.l,st.y)+line(reel.r,reel.y,ml.l,ml.y)}
+const roLinks=new ResizeObserver(()=>drawLinks());roLinks.observe(document.getElementById('spread'));
 function renderBrand(){
   const b=B();
   [['bName','name'],['bVoice','voice'],['bClient','client'],['bOffer','offer'],['bPillars','pillars'],['bPlat','platforms'],['bPosts','posts']].forEach(([id,k])=>$('#'+id).value=b[k]||'');
   $('#bKit').innerHTML='<option value="">None: use the colours above</option>'+(b.canvaKit?`<option value="${esc(b.canvaKit)}" selected>${esc(b.canvaKitName||'Saved kit')}</option>`:'');
-  $('#sw').innerHTML=b.colors.map((c,i)=>`<input type="color" id="c${i}" value="${esc(c)}" aria-label="Colour ${i+1}">`).join('');
+  $('#sw').innerHTML=b.colors.map((c,i)=>`<label class="swc"><input type="color" id="c${i}" value="${esc(c)}" aria-label="Colour ${i+1}"><span>${esc(CNAMES[String(c).toLowerCase()]||c)}</span></label>`).join('');
+  const f=fontsOf(b);[['fHead','head','aaH'],['fBody','body','aaB'],['fAcc','acc','aaA']].forEach(([id,k,aa])=>{$('#'+id).innerHTML=FONTS[k].map(n=>`<option${n===f[k]?' selected':''}>${esc(n)}</option>`).join('');$('#'+aa).style.fontFamily=`'${f[k]}'`});
+  renderTake($('#takeB'));
   $('#photos').innerHTML=(photos[b.id]||[]).map((u,i)=>`<figure><img alt="Reference ${i+1}" src="${u.startsWith('data:image/')?esc(u):''}"><button type="button" data-dp="${i}" aria-label="Remove photo">×</button></figure>`).join('')||'<p class="note">No photos yet.</p>';
-  $('#preview').innerHTML=b.colors.slice(0,3).map((c,i)=>frame(b,i,'Preview',(b.hooks?.items[i]?.hook)||b.name,b.voice)).join('');
 }
 function renderSel(){$('#brandSel').innerHTML=Object.values(S.brands).map(b=>`<option value="${esc(b.id)}"${b.id===S.current?' selected':''}>${esc(b.name)}</option>`).join('')}
-function renderAll(){renderSel();renderWeek();renderHooks();renderTrends();renderSounds();renderRep();renderBrand()}
+function renderSteps(){const b=B();const done={brand:!!(b.voice||b.client||b.offer),hooks:!!(b.hooks&&b.hooks.items&&b.hooks.items.length),week:!!(b.week&&b.week.posts&&b.week.posts.length),repurpose:!!(b.rep&&b.rep.carousel)};
+  document.querySelectorAll('#tabs a').forEach(a=>{const k=a.getAttribute('href').slice(1);a.classList.toggle('done',!!done[k]);a.querySelector('.n').textContent=done[k]?'✓':String(['brand','hooks','week','repurpose'].indexOf(k)+1)})}
+function renderAll(){renderSteps();renderSel();renderWeek();renderHooks();renderTrends();renderSounds();renderRep();renderBrand()}
 
 /* ---------- routing ---------- */
-function route(){const h=(location.hash||'#week').slice(1);const v=['week','hooks','repurpose','brand'].includes(h)?h:'week';
+function route(){const h=(location.hash||'#brand').slice(1);const v=['brand','hooks','week','repurpose'].includes(h)?h:'brand';
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{route();scrollTo(0,0);if(location.hash==='#repurpose')requestAnimationFrame(drawLinks)});
 const go=v=>{location.hash=v;route();scrollTo(0,0)};
 
 /* ---------- actions ---------- */
@@ -555,7 +690,8 @@ $('#carPrev').onclick=()=>step(-1);$('#carNext').onclick=()=>step(1);car.onkeydo
 
 $('#brandForm').oninput=e=>{const b=B();const m={bName:'name',bVoice:'voice',bClient:'client',bOffer:'offer',bPillars:'pillars',bPlat:'platforms',bPosts:'posts'};
   if(m[e.target.id]){b[m[e.target.id]]=e.target.value;if(e.target.id==='bName')renderSel()}
-  if(/^c\d$/.test(e.target.id)){b.colors[+e.target.id.slice(1)]=e.target.value;$('#preview').innerHTML=b.colors.slice(0,3).map((c,i)=>frame(b,i,'Preview',(b.hooks?.items[i]?.hook)||b.name,b.voice)).join('')}
+  if(/^c\d$/.test(e.target.id)){b.colors[+e.target.id.slice(1)]=e.target.value;const sp=e.target.nextElementSibling;if(sp)sp.textContent=CNAMES[e.target.value.toLowerCase()]||e.target.value}
+  const fm={fHead:'head',fBody:'body',fAcc:'acc'}[e.target.id];if(fm){b.fonts={...fontsOf(b),[fm]:e.target.value};renderAll()}
   save();$('#brandStatus').textContent='Saved.'};
 $('#brandForm').onchange=e=>{if(/^c\d$/.test(e.target.id)){renderWeek();renderHooks();renderRep()}};
 $('#brandForm').onsubmit=e=>e.preventDefault();
@@ -565,6 +701,19 @@ $('#bPhotos').onchange=async e=>{const id=S.current;photos[id]=photos[id]||[];
     const img=await createImageBitmap(f).catch(()=>null);if(!img)continue;const s=Math.min(1,320/Math.max(img.width,img.height));
     const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);photos[id].push(c.toDataURL('image/jpeg',.72))}
   e.target.value='';savePhotos(id);renderBrand()};
+async function shrinkImg(src,max){const img=src instanceof Blob?await createImageBitmap(src).catch(()=>null):src;if(!img)return null;const w=img.videoWidth||img.width,h=img.videoHeight||img.height;const s=Math.min(1,max/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}
+async function addTake(file,statusEl){if(!file)return;const id=S.current,b=B();statusEl.className='status';statusEl.textContent='Reading your take…';
+  try{if(file.type.startsWith('image/')){const u=await shrinkImg(file,420);if(!u)throw 0;takes[id]=[u];delete takeVid[id];b.takeDur=0}
+    else{const url=URL.createObjectURL(file);const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+      await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=rej;setTimeout(rej,8000)});
+      const d=isFinite(v.duration)&&v.duration>0?v.duration:1;const out=[];
+      for(let k=0;k<6;k++){v.currentTime=Math.min(d-0.05,d*(k+0.5)/6);await new Promise(r=>{v.onseeked=r;setTimeout(r,2500)});const u=await shrinkImg(v,420);if(u)out.push(u)}
+      if(!out.length)throw 0;takes[id]=out;takeVid[id]=url;b.takeDur=d}
+    saveTakes(id);save(id);renderAll();statusEl.textContent='Take added. Hooks now sit on frames from it.'}
+  catch(e){statusEl.className='status err';statusEl.textContent='That file could not be read here. Try a short MP4 or MOV, or a photo.'}}
+$('#takeInB').onchange=e=>{addTake(e.target.files[0],$('#brandStatus'));e.target.value=''};
+$('#takeInH').onchange=e=>{addTake(e.target.files[0],$('#hookStatus'));e.target.value=''};
 $('#photos').onclick=e=>{const t=e.target.closest('[data-dp]');if(!t)return;photos[S.current].splice(+t.dataset.dp,1);savePhotos();renderBrand()};
 
 $('#brandSel').onchange=e=>{S.current=e.target.value;save();renderAll()};
@@ -579,6 +728,7 @@ $('#delBrand').onclick=()=>{const ids=Object.keys(S.brands);if(ids.length<2){$('
     if(db){db.collection(base).doc('b-'+id).delete().catch(()=>{});db.collection(base).doc('p-'+id).delete().catch(()=>{})}
     try{localStorage.setItem(LS+'-photos',JSON.stringify(photos))}catch(e){}save();renderAll()})};
 
+document.querySelectorAll('label.upl').forEach(l=>l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.getElementById(l.htmlFor).click()}});
 renderAll();route();
 }
 </script>
