@@ -140,6 +140,15 @@ dialog::backdrop{background:#0008}
     </form>
     <p class="status" id="trendStatus"></p>
     <ul class="tlist" id="trends"></ul>
+    <h2 style="margin-top:28px">Trending sounds</h2>
+    <p class="note" style="margin-top:6px">TikTok sounds and songs on the rise over the last 14 days, from vidIQ. Each search uses 5 vidIQ credits.</p>
+    <form id="soundForm" class="row" style="margin-top:12px">
+      <div class="grow"><label for="soundQ">Niche</label><input id="soundQ"></div>
+      <div><label for="soundSort">Show</label><select id="soundSort"><option value="relevance">Best fit for this niche</option><option value="rising">Rising fastest (any niche)</option><option value="popular">Most played today (any niche)</option></select></div>
+      <div style="align-self:end"><button class="go" id="soundGo">Find trending sounds</button></div>
+    </form>
+    <p class="status" id="soundStatus"></p>
+    <ul class="tlist" id="sounds"></ul>
   </div>
   <form id="hookForm" class="row">
     <div class="grow"><label for="hookIdea">Idea</label><input id="hookIdea" placeholder="What is the post about?"></div>
@@ -213,6 +222,7 @@ const fg=h=>lum(h)>.4?'#111':'#fff';
 
 const sample={id:'glowlab',name:'Glow Lab (sample)',voice:'warm, honest, playful',client:'Women 25 to 40 with busy mornings and sensitive skin. They have tried ten serums, trust none of them, and want a routine that takes under 3 minutes.',offer:'Barrier Repair Serum, $34. CTA: tap the link in bio, use code GLOW15.',pillars:'Skin myths, 3-minute routines, ingredient explainers, real results, behind the brand',platforms:'TikTok, Instagram, email',colors:['#f4d6cc','#1d1d1b','#e4002b','#9bb7a4','#ffffff'],posts:'"Your skin isn\'t broken. Your routine is loud."\n"Three steps. Three minutes. Done."',
 trends:{q:"simple skincare routine, sensitive skin",at:new Date(2026,11,5).getTime(),items:[{"handle":"missskena","caption":"NEVER MISS YOUR TONER! Make sure you remove anyyyyuy residue","views":"753.8K","mult":"100.4","url":"https://www.tiktok.com/@missskena/video/7711800565545716998","posted":"2026-11-24","concept":"A skincare enthusiast demonstrates that cleansing alone doesn't remove all dirt, using a toner to reveal residual grime on a cotton pad.","hook":"You think you double cleansed your face","visual":"A person with a satin bonnet rubbing cleanser on their face.","template":"demonstration with text overlay","style":"B-roll over static shots"},{"handle":"clarinsofficial","caption":"Want hands that feel like velvet?","views":"1.6M","mult":"388.7","url":"https://www.tiktok.com/@clarinsofficial/video/7707434683918798112","posted":"2026-11-12","concept":"A creator demonstrates a simple hand-care routine using two specific skincare products.","hook":"","visual":"Close-up of the creator holding two skincare bottles while looking at the camera.","template":"step by step product application montage","style":"B-roll over voiceover (skincare application)"},{"handle":"brendabliss16","caption":"Skincare","views":"459.9K","mult":"218.9","url":"https://www.tiktok.com/@brendabliss16/video/7707692580955294989","posted":"2026-11-13","concept":"A young woman discusses her skincare routine and recommended products while emphasizing her youthful appearance at 30.","hook":"Skincare must have as a 30 year old","visual":"Static close-up shot of the creator talking directly to the camera.","template":"product recommendation talking head","style":"Single-shot talking head"},{"handle":"shereeneidriss","caption":"Links on my latest YouTube  video! 🤍1,000 beauty budget? Here’s what I would NEVER waste my money on...","views":"78.5K","mult":"5.5","url":"https://www.tiktok.com/@shereeneidriss/video/7710689202052009229","posted":"2026-11-21","concept":"A dermatologist explains why 10 expensive beauty products are not worth the money based on scientific evidence.","hook":"$1000 Beauty Budget","visual":"Creator faces camera in a bathroom, gesturing with hands with text overlay present.","template":"expert-led listicle with visual overlays","style":"Talking head with graphic overlays"},{"handle":"mariammuladzee","caption":"Dry skin? Your sunscreen should hydrate, not make it worse! 💦☀️ Meet my new skincare essential — TOC...","views":"353.9K","mult":"8.4","url":"https://www.tiktok.com/@mariammuladzee/video/7709053826359102740","posted":"2026-11-17","concept":"A beauty influencer demonstrates the effectiveness of a specific sunscreen product by applying it and showing its condition 12 hours later.","hook":"POV: your sunscreen was the problem all along","visual":"Close-up shot of a woman pressing her finger into her cheek to show makeup texture, then transitioning to showing the product.","template":"product application and results showcase","style":"Close-up product demonstration with text overlays"}]},
+sounds:{q:"skincare routine",sort:"relevance",at:new Date(2026,11,5).getTime(),items:[{"name":"original sound","url":"https://www.tiktok.com/music/x-7580122927157234446","artist":"sundayeveninginc","kind":"original","perDay":"42","perHour":"2.1K","growth":"0.8","fit":"strong niche fit (71% of uses)","ex":{"url":"https://www.tiktok.com/@user6018499531276/video/7702090256559934750","handle":"user6018499531276","views":"14.1M","desc":"The creator demonstrates and reviews a full skincare kit by showcasing each individual product on screen."}},{"name":"beauty finds routine","url":"https://www.tiktok.com/music/x-7646649350034294800","artist":"Adriel","kind":"song","perDay":"75","perHour":"12.4K","growth":"1.0","fit":"moderate niche fit (12% of uses)","ex":{"url":"https://www.tiktok.com/@swytieho/video/7703576647647153429","handle":"swytieho","views":"2.5M","desc":"A creator demonstrates a skincare cleansing routine by removing heavy makeup with a specific brand of cleansing oil."}}]},
 hooks:{idea:'Why your 10-step routine is making your skin worse',fmt:'Reel',items:[
 {type:'Contrarian',hook:'Your skincare routine is the problem',visual:'Shelf of 10 products, swipe them all off'},
 {type:'Number',hook:'I cut my routine from 10 steps to 3',visual:'Before/after shelf split screen'},
@@ -373,6 +383,38 @@ $('#trends').onclick=e=>{const t=e.target.closest('button');if(!t)return;const x
   if(t.dataset.ti){$('#hookIdea').value=x.concept||x.hook;$('#hookIdea').focus();return}
   $('#hookIdea').value=x.concept||x.hook;writeHooks(x)};
 
+/* ---------- vidIQ sounds ---------- */
+function parseSounds(t){const out=[];const parts=String(t).split(/\n(?=\d+\.\s+\*\*\[)/);
+  for(const b of parts){const m=b.match(/^\d+\.\s+\*\*\[([^\]]+)\]\((https:\/\/www\.tiktok\.com\/music\/[^)\s]+)\)\*\*\s+by\s+(.+?)\s+\((song|original)\)/);if(!m)continue;
+    const st=b.match(/([\d.,]+[KMB]?) videos\/day\s*\|\s*([\d.,]+[KMB]?) views\/hr\s*\|\s*([\d.,]+)x growth(?:\s*\|\s*([^\n]+))?/)||[];
+    const ex=b.match(/-\s+(https:\/\/www\.tiktok\.com\/[^\s]+)\s+\(@([^,]+),\s*([\d.,]+[KMB]?) views[^)]*\):\s*([^\n]+)/);
+    out.push({name:m[1].trim(),url:m[2],artist:m[3].trim(),kind:m[4],perDay:st[1]||'',perHour:st[2]||'',growth:st[3]||'',fit:(st[4]||'').replace(/:\s*(\d+%).*$/,' ($1 of uses)').replace(/:.*$/,'').trim(),
+      ex:ex?{url:ex[1],handle:ex[2],views:ex[3],desc:ex[4].replace(/\s+—\s+[^—]*$/,'').trim()}:null})}
+  return out}
+function renderSounds(){const b=B(),sd=b.sounds;$('#soundQ').value=sd?.q||$('#trendQ').value;if(sd?.sort)$('#soundSort').value=sd.sort;
+  const el=$('#sounds');if(!sd||!sd.items.length){el.innerHTML='';return}
+  const cur=b.rep&&b.rep.sound&&b.rep.sound.url;
+  el.innerHTML=sd.items.map((x,i)=>`<li><span class="x">${esc(x.perHour)}<small>views an hour</small></span><div>
+    <p class="h">${esc(x.name)} <span class="note">by ${esc(x.artist)} · ${x.kind==='song'?'song':'original sound'}</span></p>
+    <p class="meta">${esc([x.perDay&&x.perDay+' new videos a day',x.growth&&x.growth+'x growth',x.fit].filter(Boolean).join(' · '))}</p>
+    ${x.ex?`<p class="meta">Top use: ${esc(x.ex.desc)} (${esc(x.ex.views)} views) · <a href="${esc(x.ex.url)}" target="_blank" rel="noopener">Watch</a></p>`:''}
+    <div class="cardacts"><button class="sm ${cur===x.url?'':'go'}" data-su="${i}">${cur===x.url?'In your reel':'Use in reel'}</button><a class="btn sm" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;font-size:13px;text-decoration:none" href="${esc(x.url)}" target="_blank" rel="noopener">Listen on TikTok</a></div></div></li>`).join('');
+  $('#soundStatus').className='status';$('#soundStatus').textContent=sd.at?'Found '+new Date(sd.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'. Sounds change fast, so search again before you film.':''}
+$('#soundForm').onsubmit=async e=>{e.preventDefault();const b=B(),q=$('#soundQ').value.trim(),sort=$('#soundSort').value,el=$('#soundStatus'),btn=$('#soundGo');
+  if(sort==='relevance'&&!q){$('#soundQ').focus();return}
+  if(!mcp){el.className='status err';el.textContent='vidIQ is not available in this view. Open this page on claude.ai.';return}
+  btn.disabled=true;el.className='status';el.textContent='Finding trending sounds with vidIQ…';
+  const input={limit:10,sort,userGoal:'find trending TikTok sounds to pair with hooks for a client brand'};if(sort==='relevance')input.query=q.slice(0,200);
+  try{const res=await mcp.callTool('vidIQ','vidiq_tiktok_trending_sound_search',input,{cache:false});
+    const text=(res.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n')||(typeof res.payload==='string'?res.payload:'');
+    const items=parseSounds(text);
+    if(!items.length){el.textContent=sort==='relevance'?'No sounds clearly fit that niche right now. Try Rising fastest.':'No sounds came back. Try again later.';return}
+    b.sounds={q,sort,at:Date.now(),items};save();renderSounds();
+  }catch(err){canvaMsg(err,el,'vidIQ')}finally{btn.disabled=false}};
+$('#sounds').onclick=e=>{const t=e.target.closest('[data-su]');if(!t)return;const b=B(),x=b.sounds.items[+t.dataset.su];
+  if(!b.rep)b.rep={idea:''};b.rep.sound={name:x.name,artist:x.artist,url:x.url};save();renderSounds();renderRep();
+  $('#soundStatus').textContent=`"${x.name}" is now the sound for this client's reel script.`};
+
 /* ---------- render ---------- */
 const col=(b,i)=>b.colors[i%b.colors.length]||'#111';
 function frame(b,i,top,text,tag,extra=''){const c=col(b,i);return `<div class="frame" style="background:${esc(c)};color:${fg(c)}"><span class="tag">${esc(top)}</span><p class="disp ft">${esc(text)}</p><div class="bot"><span class="tag">${esc(tag)}</span>${extra}</div></div>`}
@@ -402,7 +444,7 @@ function renderRep(){
   $('#carCount').textContent=r.carousel.length+' slides';
   $('#reelHook').textContent=r.reel.hook;
   $('#shots').innerHTML=r.reel.shots.map(s=>`<li><span class="t">${esc(s.t)}</span><div><b>${esc(s.onscreen)}</b><div class="meta">${esc(s.shot)}</div></div></li>`).join('');
-  $('#reelCap').textContent='Caption: '+r.reel.caption;
+  $('#reelCap').textContent='Caption: '+r.reel.caption+(r.sound?`\nSound: ${r.sound.name} by ${r.sound.artist}`:'');$('#reelCap').style.whiteSpace='pre-line';
   $('#stories').innerHTML=r.stories.map((s,i)=>frame(b,i+2,'Frame '+(i+1),s.text,s.sticker)).join('');
   renderCanva();
   $('#mail').innerHTML=`<b>Subject: ${esc(r.email.subject)}</b><span class="note">${esc(r.email.preview)}</span>\n\n${esc(r.email.body)}`;
@@ -416,7 +458,7 @@ function renderBrand(){
   $('#preview').innerHTML=b.colors.slice(0,3).map((c,i)=>frame(b,i,'Preview',(b.hooks?.items[i]?.hook)||b.name,b.voice)).join('');
 }
 function renderSel(){$('#brandSel').innerHTML=Object.values(S.brands).map(b=>`<option value="${esc(b.id)}"${b.id===S.current?' selected':''}>${esc(b.name)}</option>`).join('')}
-function renderAll(){renderSel();renderWeek();renderHooks();renderTrends();renderRep();renderBrand()}
+function renderAll(){renderSel();renderWeek();renderHooks();renderTrends();renderSounds();renderRep();renderBrand()}
 
 /* ---------- routing ---------- */
 function route(){const h=(location.hash||'#week').slice(1);const v=['week','hooks','repurpose','brand'].includes(h)?h:'week';
@@ -455,9 +497,9 @@ $("#hookGrid").onclick=e=>{const t=e.target.closest('button');if(!t)return;const
 $('#repForm').onsubmit=async e=>{e.preventDefault();const b=B(),idea=$('#repIdea').value.trim();if(!idea){$('#repIdea').focus();return}
   const v=await ask(`${ctx(b)}\n\nTASK: Turn this one idea into every channel: "${idea}".\n1) A 7-slide carousel that follows this arc exactly, one slide per stage: ${ARC.join(' → ')}. Each slide: a headline under 8 words, a body under 18 words. One idea per slide, screenshot-worthy, lots of white space.\n2) A 15-second reel script: hook, 4 to 5 shots with time ranges like "0–2s", what's on screen (text overlay) and what to film, and a caption under 25 words.\n3) 4 story frames with text and a sticker idea (poll, question, link, product tag or empty).\n4) An email: subject under 7 words, preview text, short body that ends with the CTA.\nReturn JSON only: {"carousel":[{"stage":"","head":"","body":""}],"reel":{"hook":"","shots":[{"t":"","shot":"","onscreen":""}],"caption":""},"stories":[{"text":"","sticker":""}],"email":{"subject":"","preview":"","body":""}}`,$('#repStatus'),$('#repGo'));
   if(v&&Array.isArray(v.carousel)&&v.reel&&v.email){const S2=x=>String(x??'');
-    b.rep={idea,carousel:v.carousel.map(s=>({stage:S2(s.stage),head:S2(s.head),body:S2(s.body)})),reel:{hook:S2(v.reel.hook),shots:(v.reel.shots||[]).map(s=>({t:S2(s.t),shot:S2(s.shot),onscreen:S2(s.onscreen)})),caption:S2(v.reel.caption)},stories:(v.stories||[]).map(s=>({text:S2(s.text),sticker:S2(s.sticker)})),email:{subject:S2(v.email.subject),preview:S2(v.email.preview),body:S2(v.email.body)}};save();renderRep()}};
+    b.rep={idea,sound:b.rep&&b.rep.sound,carousel:v.carousel.map(s=>({stage:S2(s.stage),head:S2(s.head),body:S2(s.body)})),reel:{hook:S2(v.reel.hook),shots:(v.reel.shots||[]).map(s=>({t:S2(s.t),shot:S2(s.shot),onscreen:S2(s.onscreen)})),caption:S2(v.reel.caption)},stories:(v.stories||[]).map(s=>({text:S2(s.text),sticker:S2(s.sticker)})),email:{subject:S2(v.email.subject),preview:S2(v.email.preview),body:S2(v.email.body)}};save();renderRep()}};
 document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=()=>{const r=B().rep;if(!r||!r.carousel)return;const k=btn.dataset.copy;
-  const t=k==='carousel'?r.carousel.map((s,i)=>`Slide ${i+1} (${s.stage})\n${s.head}\n${s.body}`).join('\n\n'):k==='reel'?`HOOK: ${r.reel.hook}\n\n`+r.reel.shots.map(s=>`${s.t}  ${s.onscreen}\n   Film: ${s.shot}`).join('\n')+`\n\nCaption: ${r.reel.caption}`:k==='stories'?r.stories.map((s,i)=>`Frame ${i+1}: ${s.text}${s.sticker?' ['+s.sticker+']':''}`).join('\n'):`Subject: ${r.email.subject}\nPreview: ${r.email.preview}\n\n${r.email.body}`;copy(t,btn)});
+  const t=k==='carousel'?r.carousel.map((s,i)=>`Slide ${i+1} (${s.stage})\n${s.head}\n${s.body}`).join('\n\n'):k==='reel'?`HOOK: ${r.reel.hook}\n\n`+r.reel.shots.map(s=>`${s.t}  ${s.onscreen}\n   Film: ${s.shot}`).join('\n')+`\n\nCaption: ${r.reel.caption}`+(r.sound?`\nSound: ${r.sound.name} by ${r.sound.artist} (${r.sound.url})`:''):k==='stories'?r.stories.map((s,i)=>`Frame ${i+1}: ${s.text}${s.sticker?' ['+s.sticker+']':''}`).join('\n'):`Subject: ${r.email.subject}\nPreview: ${r.email.preview}\n\n${r.email.body}`;copy(t,btn)});
 const car=$('#car');const step=d=>car.scrollBy({left:d*(car.firstElementChild?.offsetWidth+12||300),behavior:'smooth'});
 $('#carPrev').onclick=()=>step(-1);$('#carNext').onclick=()=>step(1);car.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
 
