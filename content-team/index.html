@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carolina's Business</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;700&family=Anton&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Serif+Display:ital@0;1&family=Bodoni+Moda:ital,wght@0,600;1,600&family=Montserrat:wght@500;700&family=Homemade+Apple&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&family=Caveat:wght@500;700&family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Serif+Display:ital@0;1&family=Bodoni+Moda:ital,wght@0,600;1,600&family=Montserrat:wght@500;700&family=Homemade+Apple&display=swap">
 <style>
-/* VOICE everyday work tool for a creator running client brands, in her own burgundy brand kit
+/* VOICE everyday work tool for a creator running client brands, in her own Soft Romance brand kit
    IDEA a production flatplan: every post drawn as its real 9:16 or 4:5 frame, in the client's own colours
    PICTURE the week as seven phone frames; hooks as six frames; the carousel as a swipeable strip
-   COLOUR ivory ground, burgundy ink, wine accent, blush panels, sage for approved; night is deep burgundy
+   COLOUR ivory ground, mocha ink and accent, peach and latte panels, stem green for approved; night is dark mocha
    TYPE Playfair Display for titles and frame text, Jost for everything else
    LAYOUT top bar (client + tabs), then the working board full width; phone stacks title, frames, controls */
-:root{color-scheme:light dark;--bg:light-dark(#f7f0e9,#1c0b0e);--ink:light-dark(#471016,#f4ece4);--mut:light-dark(#7d5a55,#cbb0a9);--line:light-dark(#e6d5c9,#3f2227);--panel:light-dark(#efe1d6,#2a1418);--red:light-dark(#6c2126,#d6a39d);--ok:#5f7f63;--onred:light-dark(#f7f0e9,#1c0b0e);--disp:"Playfair Display",Georgia,serif;--body:Jost,system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#f8f2eb,#1d1510);--ink:light-dark(#3a2a20,#f5ece3);--mut:light-dark(#86705f,#c9b5a5);--line:light-dark(#ebdfd3,#3b2d24);--panel:light-dark(#f2e5d9,#2a1f18);--red:light-dark(#63442c,#ecc6b1);--ok:#7d8b6a;--onred:light-dark(#f8f2eb,#1d1510);--disp:"Cormorant Garamond",Georgia,serif;--body:Jost,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
-h1,h2,.disp{font-family:var(--disp);font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1,h2,.disp{font-family:var(--disp);font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)}
 h1{font-size:clamp(28px,4vw,44px);text-wrap:balance}
 h2{font-size:22px}
 p{margin:0}
@@ -151,24 +152,24 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .ft.t-serif{font-family:var(--fhead),Georgia,serif;font-weight:600}
 .ft.t-serif em{font-style:italic}
 .ft.t-caps{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:1.02;font-size:clamp(15px,1.5vw,20px)}
-.ft .t-scr{font-family:var(--facc),cursive;font-weight:700;font-size:1.35em;color:#f6c9c2}
+.ft .t-scr{font-family:var(--facc),cursive;font-weight:700;font-size:1.35em;color:#f3cdb8}
 .frame:not(.ph) .ft .t-scr{color:inherit}
-.ft.t-box span{background:#fbf6f1;color:#3b0d13;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.55;font-family:var(--body);font-weight:600;font-size:.85em}
-.badge{position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;background:#fbf6f1;color:#3b0d13;font:600 12px/24px var(--body);text-align:center}
+.ft.t-box span{background:#fbf6f1;color:#3a2a20;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.55;font-family:var(--body);font-weight:600;font-size:.85em}
+.badge{position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;background:#fbf6f1;color:#3a2a20;font:600 12px/24px var(--body);text-align:center}
 .frame .badge+.tag{margin-left:30px}
-.tpill{display:inline-block;background:#fbf6f1;color:#3b0d13;border-radius:999px;padding:3px 8px;font:700 10px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-shadow:none}
+.tpill{display:inline-block;background:#fbf6f1;color:#3a2a20;border-radius:999px;padding:3px 8px;font:700 10px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-shadow:none}
 .hooks{grid-template-columns:repeat(3,minmax(0,1fr))}
 .spread{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;margin:28px 0 8px;min-height:420px}
 .spread .links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .spread .sp{position:relative;z-index:1;display:grid;justify-items:center;gap:6px}
 .fan{position:relative;width:min(100%,280px);height:260px}
-.fan .mini{position:absolute;top:30px;width:150px;aspect-ratio:4/5;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(40,10,15,.18)}
+.fan .mini{position:absolute;top:30px;width:150px;aspect-ratio:4/5;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 18px rgba(70,45,28,.18)}
 .fan .mini p{font-family:var(--fhead),Georgia,serif;font-weight:600;font-size:15px;line-height:1.15;margin:0}
 .fan .mini span{font-size:11px;opacity:.8}
 .reelbox{width:min(100%,230px)}
 .side{display:grid;gap:22px;justify-items:center}
 .storybox{width:130px}
-.mailmini{width:min(100%,230px);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:13px;line-height:1.4;box-shadow:0 6px 18px rgba(40,10,15,.12)}
+.mailmini{width:min(100%,230px);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:13px;line-height:1.4;box-shadow:0 6px 18px rgba(70,45,28,.12)}
 .mailmini b{display:block;font-size:14px;margin-bottom:4px}
 .cap{margin:0}
 .tagline{text-align:center;margin:4px 0 0}
@@ -201,7 +202,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <div class="twocol">
     <div><div class="take" id="takeB"></div><div class="lib" id="libB"></div><label class="btn sm upl" for="takeInB" tabindex="0" role="button">Add takes</label><input type="file" id="takeInB" accept="video/*,image/*" multiple hidden><p class="note" style="margin-top:8px">Short raw clips or photos of you, up to 10. Tap one to make it your active take.</p></div>
     <form id="brandForm" class="bstack">
-      <div class="blk"><h3>Colours</h3><div class="sw" id="sw"></div><button type="button" class="sm" id="burg" style="margin-top:12px">Use burgundy palette</button></div>
+      <div class="blk"><h3>Colours</h3><div class="sw" id="sw"></div><button type="button" class="sm" id="burg" style="margin-top:12px">Use Soft Romance palette</button></div>
       <div class="blk"><h3>Fonts</h3><div class="fonts">
         <div class="fcard"><span class="aa" id="aaH">Aa</span><label for="fHead">Headlines</label><select id="fHead"></select></div>
         <div class="fcard"><span class="aa" id="aaB">Aa</span><label for="fBody">Body</label><select id="fBody"></select></div>
@@ -328,10 +329,11 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const BURG=['#471016','#6c2126','#3b2615','#d6a39d','#f4ece4'];
+const BURG=['#63442c','#c19c74','#ecc6b1','#d9a7a0','#f5ece3'];
+const OLDPAL=['#471016,#6c2126,#3b2615,#d6a39d,#f4ece4','#471016,#6c2126,#a56b67,#d6a39d,#f4ece4'];
 const HSTYLES=['Serif + italic','Bold caps','Script accent','Boxed caption','Serif + italic','Bold caps'];
 const FONTS={head:['Playfair Display','Cormorant Garamond','DM Serif Display','Bodoni Moda','Anton','Montserrat','Jost'],body:['Jost','Montserrat','Cormorant Garamond','Playfair Display'],acc:['Caveat','Homemade Apple','Playfair Display','Anton']};
-const CNAMES={'#471016':'Burgundy','#6c2126':'Wine','#a56b67':'Rosewood','#d6a39d':'Blush','#b49f8e':'Taupe','#3b2615':'Espresso','#f4ece4':'Ivory'};
+const CNAMES={'#63442c':'Mocha','#c19c74':'Latte','#ecc6b1':'Peach','#d9a7a0':'Rose','#f5ece3':'Ivory','#471016':'Burgundy','#6c2126':'Wine','#a56b67':'Rosewood','#d6a39d':'Blush','#b49f8e':'Taupe','#3b2615':'Espresso','#f4ece4':'Ivory (old)'};
 const fontsOf=b=>{const f=b.fonts||{};return{head:FONTS.head.includes(f.head)?f.head:'Playfair Display',body:FONTS.body.includes(f.body)?f.body:'Jost',acc:FONTS.acc.includes(f.acc)?f.acc:'Caveat'}};
 const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
 let busyN=0;const busy=(on,label)=>{busyN=Math.max(0,busyN+(on?1:-1));const el=document.getElementById('cstat');if(!el)return;el.classList.toggle('working',busyN>0);document.getElementById('cstatT').textContent=busyN>0?(label||'Claude is working…'):'Claude is ready'};
@@ -340,7 +342,7 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const monday=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
 const parseYmd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12)};
 const lum=h=>{const n=parseInt(h.slice(1),16);const f=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
-const fg=h=>lum(h)>.4?'#3b0d13':'#fbf6f1';
+const fg=h=>lum(h)>.4?'#3a2a20':'#fbf6f1';
 
 const sample={id:'glowlab',name:'Glow Lab (sample)',voice:'warm, honest, playful',client:'Women 25 to 40 with busy mornings and sensitive skin. They have tried ten serums, trust none of them, and want a routine that takes under 3 minutes.',offer:'Barrier Repair Serum, $34. CTA: tap the link in bio, use code GLOW15.',pillars:'Skin myths, 3-minute routines, ingredient explainers, real results, behind the brand',platforms:'TikTok, Instagram, email',colors:['#f4d6cc','#1d1d1b','#e4002b','#9bb7a4','#ffffff'],posts:'"Your skin isn\'t broken. Your routine is loud."\n"Three steps. Three minutes. Done."',
 trends:{q:"simple skincare routine, sensitive skin",at:new Date(2026,11,5).getTime(),items:[{"handle":"missskena","caption":"NEVER MISS YOUR TONER! Make sure you remove anyyyyuy residue","views":"753.8K","mult":"100.4","url":"https://www.tiktok.com/@missskena/video/7711800565545716998","posted":"2026-11-24","concept":"A skincare enthusiast demonstrates that cleansing alone doesn't remove all dirt, using a toner to reveal residual grime on a cotton pad.","hook":"You think you double cleansed your face","visual":"A person with a satin bonnet rubbing cleanser on their face.","template":"demonstration with text overlay","style":"B-roll over static shots"},{"handle":"clarinsofficial","caption":"Want hands that feel like velvet?","views":"1.6M","mult":"388.7","url":"https://www.tiktok.com/@clarinsofficial/video/7707434683918798112","posted":"2026-11-12","concept":"A creator demonstrates a simple hand-care routine using two specific skincare products.","hook":"","visual":"Close-up of the creator holding two skincare bottles while looking at the camera.","template":"step by step product application montage","style":"B-roll over voiceover (skincare application)"},{"handle":"brendabliss16","caption":"Skincare","views":"459.9K","mult":"218.9","url":"https://www.tiktok.com/@brendabliss16/video/7707692580955294989","posted":"2026-11-13","concept":"A young woman discusses her skincare routine and recommended products while emphasizing her youthful appearance at 30.","hook":"Skincare must have as a 30 year old","visual":"Static close-up shot of the creator talking directly to the camera.","template":"product recommendation talking head","style":"Single-shot talking head"},{"handle":"shereeneidriss","caption":"Links on my latest YouTube  video! 🤍1,000 beauty budget? Here’s what I would NEVER waste my money on...","views":"78.5K","mult":"5.5","url":"https://www.tiktok.com/@shereeneidriss/video/7710689202052009229","posted":"2026-11-21","concept":"A dermatologist explains why 10 expensive beauty products are not worth the money based on scientific evidence.","hook":"$1000 Beauty Budget","visual":"Creator faces camera in a bathroom, gesturing with hands with text overlay present.","template":"expert-led listicle with visual overlays","style":"Talking head with graphic overlays"},{"handle":"mariammuladzee","caption":"Dry skin? Your sunscreen should hydrate, not make it worse! 💦☀️ Meet my new skincare essential — TOC...","views":"353.9K","mult":"8.4","url":"https://www.tiktok.com/@mariammuladzee/video/7709053826359102740","posted":"2026-11-17","concept":"A beauty influencer demonstrates the effectiveness of a specific sunscreen product by applying it and showing its condition 12 hours later.","hook":"POV: your sunscreen was the problem all along","visual":"Close-up shot of a woman pressing her finger into her cheek to show makeup texture, then transitioning to showing the product.","template":"product application and results showcase","style":"Close-up product demonstration with text overlays"}]},
@@ -401,6 +403,7 @@ function saveTake(bid,tid){try{localStorage.setItem(LS+'-tf',JSON.stringify(tf))
 function dropTake(bid,tid){delete tf[tkey(bid,tid)];try{localStorage.setItem(LS+'-tf',JSON.stringify(tf))}catch(e){}if(db)db.collection(base).doc('tk-'+bid+'-'+tid).delete().catch(()=>{})}
 /* one-time move from the single-take format */
 function migrateTakes(b,list){if(b.takeList||!Array.isArray(list)||!list.length)return false;const tid='k1';b.takeList=[{tid,name:'Take 1',dur:b.takeDur||0}];b.activeTake=tid;tf[tkey(b.id,tid)]=list.filter(okImg);delete b.takeDur;return true}
+function repalette(){for(const b of Object.values(S.brands))if(Array.isArray(b.colors)&&OLDPAL.includes(b.colors.map(c=>String(c).toLowerCase()).join(','))){b.colors=BURG.slice();save(b.id)}}
 function migrateAll(){let ch=[];for(const b of Object.values(S.brands))if(migrateTakes(b,takes[b.id]))ch.push(b.id);if(ch.length){takes={};try{localStorage.removeItem(LS+'-takes')}catch(e){};ch.forEach(id=>{save(id);saveTake(id,'k1')})}}
 function savePhotos(id=S.current){
   try{localStorage.setItem(LS+'-photos',JSON.stringify(photos))}catch(e){}
@@ -421,7 +424,7 @@ function savePhotos(id=S.current){
       const p=await db.collection(base).doc('p-'+id).get();if(p.exists)photos[id]=[...(p.data().list||[])]
       const b2=brands[id];if(b2&&Array.isArray(b2.takeList)){for(const t of b2.takeList){const d=await db.collection(base).doc('tk-'+id+'-'+t.tid).get();if(d.exists)tf[tkey(id,t.tid)]=[...(d.data().list||[])]}}
       else if(b2){const old=await db.collection(base).doc('t-'+id).get();if(old.exists&&migrateTakes(b2,[...(old.data().list||[])])){saveTake(id,'k1');mig.push(id);db.collection(base).doc('t-'+id).delete().catch(()=>{})}}}
-    if(Object.keys(brands).length){S={current:brands[v.current]?v.current:Object.keys(brands)[0],brands,seeded:Array.isArray(v.seeded)?[...v.seeded]:[]};if(seed())save(CAROLINA);mig.forEach(id=>save(id));renderAll()}
+    if(Object.keys(brands).length){S={current:brands[v.current]?v.current:Object.keys(brands)[0],brands,seeded:Array.isArray(v.seeded)?[...v.seeded]:[]};if(seed())save(CAROLINA);mig.forEach(id=>save(id));repalette();renderAll()}
     for(const b of Object.values(S.brands))for(const t of (b.takeList||[]))if(!tf[tkey(b.id,t.tid)]){const d=await db.collection(base).doc('tk-'+b.id+'-'+t.tid).get();if(d.exists)tf[tkey(b.id,t.tid)]=[...(d.data().list||[])]}
   }catch(e){db=null}
 })();
@@ -594,7 +597,7 @@ function txt(text,style){const w=String(text||'').trim().split(/\s+/).filter(Boo
   if(style==='Script accent')return `<p class="ft t-serif">${esc(w.slice(0,-1).join(' '))} <span class="t-scr">${esc(w[w.length-1])}</span></p>`;
   const k=w.length>3?2:1;return `<p class="ft t-serif">${esc(w.slice(0,-k).join(' '))} <em>${esc(w.slice(-k).join(' '))}</em></p>`}
 function frame(b,i,top,text,tag,extra='',o={}){const P=o.pool||pool(b);const img=P.length?P[i%P.length]:'';const c=col(b,i);
-  const bg=img?`background-image:linear-gradient(180deg,rgba(20,4,8,.35),rgba(20,4,8,0) 32%,rgba(20,4,8,0) 52%,rgba(20,4,8,.62)),url(${img})`:`background:${esc(c)};color:${fg(c)}`;
+  const bg=img?`background-image:linear-gradient(180deg,rgba(34,22,14,.35),rgba(34,22,14,0) 32%,rgba(34,22,14,0) 52%,rgba(34,22,14,.62)),url(${img})`:`background:${esc(c)};color:${fg(c)}`;
   return `<div class="frame${img?' ph':''}" style="${fvars(b)}${bg}">${o.badge?`<span class="badge">${o.badge}</span>`:''}<span class="tag">${o.pill?`<span class="tpill">${esc(o.pill)}</span> `:''}${esc(top)}</span>${txt(text,o.style||'Serif + italic')}<div class="bot"><span class="tag">${esc(tag)}</span>${extra}</div></div>`}
 function renderTake(el,lib){const b=B(),a=activeTake(b),ph=(photos[b.id]||[]).filter(okImg);
   const fr=a?takeFrames(b,a.tid):[],v=a&&takeVid[tkey(b.id,a.tid)],lbl=a?`${a.name}${a.dur?' · '+mmss(a.dur):''}`:'';
@@ -716,7 +719,7 @@ $('#brandForm').oninput=e=>{const b=B();const m={bName:'name',bVoice:'voice',bCl
   save();$('#brandStatus').textContent='Saved.'};
 $('#brandForm').onchange=e=>{if(/^c\d$/.test(e.target.id)){renderWeek();renderHooks();renderRep()}};
 $('#brandForm').onsubmit=e=>e.preventDefault();
-$('#burg').onclick=()=>{B().colors=BURG.slice();save();renderAll();$('#brandStatus').textContent='Burgundy palette applied: burgundy, wine, espresso, blush, ivory.'};
+$('#burg').onclick=()=>{B().colors=BURG.slice();save();renderAll();$('#brandStatus').textContent='Soft Romance applied: mocha, latte, peach, rose, ivory.'};
 $('#bPhotos').onchange=async e=>{const id=S.current;photos[id]=photos[id]||[];
   for(const f of [...e.target.files]){if(photos[id].length>=8)break;
     const img=await createImageBitmap(f).catch(()=>null);if(!img)continue;const s=Math.min(1,320/Math.max(img.width,img.height));
@@ -763,7 +766,7 @@ $('#delBrand').onclick=()=>{const ids=Object.keys(S.brands);if(ids.length<2){$('
     try{localStorage.setItem(LS+'-photos',JSON.stringify(photos))}catch(e){}save();renderAll()})};
 
 document.querySelectorAll('label.upl').forEach(l=>l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.getElementById(l.htmlFor).click()}});
-migrateAll();renderAll();route();
+migrateAll();repalette();renderAll();route();
 }
 </script>
 </body>
